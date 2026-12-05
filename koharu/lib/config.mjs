@@ -38,6 +38,9 @@ const THEMES = {
   6: { theme: "交際中の彼の本音", persona: "saki" },
 };
 
+// 投稿時刻（日本時間）。変えるときは指示書3章も直す
+export const TIMES = { tarot: "19:00", zodiac: "06:30" };
+
 export const WEEKDAY_JA = ["日", "月", "火", "水", "木", "金", "土"];
 
 export const ZODIAC = [
@@ -65,9 +68,9 @@ export function slotsFor(date) {
   const wd = weekdayOf(date);
   const slots = [];
   if (wd === 1) {
-    slots.push({ date, time: "08:00", type: "zodiac", theme: "今週、恋が動く星座（12星座）", persona: "all" });
+    slots.push({ date, time: TIMES.zodiac, type: "zodiac", theme: "今週、恋が動く星座（12星座）", persona: "all" });
   }
   const t = THEMES[wd];
-  slots.push({ date, time: "21:00", type: "tarot", theme: t.theme, persona: t.persona });
+  slots.push({ date, time: TIMES.tarot, type: "tarot", theme: t.theme, persona: t.persona });
   return slots.map((s) => ({ ...s, weekday: WEEKDAY_JA[wd], slot_id: `${date}_${s.type}` }));
 }
