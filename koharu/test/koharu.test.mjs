@@ -56,7 +56,7 @@ const GOOD = `このメッセージが届いたあなたへ🃏
 
 返事の速さで、自分の価値を決めなくて大丈夫。
 
-🌱今日の一歩：叶えたいことを、ひとつ手帳に書いてみる`;
+🌱今夜の一歩：叶えたいことを、ひとつ手帳に書いてみる`;
 const EXP = { card_name: "星", orientation_ja: "正位置" };
 
 test("テンプレート通りの投稿は合格", () => {
@@ -64,10 +64,10 @@ test("テンプレート通りの投稿は合格", () => {
   assert.deepEqual(r.errors, []);
 });
 
-test("NGワード・今日の一歩なし・文字数オーバー・抽選と違うカードを検出", () => {
+test("NGワード・今夜の一歩なし・文字数オーバー・抽選と違うカードを検出", () => {
   assert.ok(checkPost(GOOD.replace("ようです", "ようです。必ず叶います"), "tarot", EXP).errors.some((e) => e.includes("必ず")));
   assert.ok(checkPost(GOOD.replace("返事の速さ", "このままだと別れる。返事の速さ"), "tarot", EXP).errors.some((e) => e.includes("不安")));
-  assert.ok(checkPost(GOOD.replace("🌱今日の一歩：叶えたいことを、ひとつ手帳に書いてみる", "おやすみなさい"), "tarot", EXP).errors.some((e) => e.includes("今日の一歩")));
+  assert.ok(checkPost(GOOD.replace("🌱今夜の一歩：叶えたいことを、ひとつ手帳に書いてみる", "おやすみなさい"), "tarot", EXP).errors.some((e) => e.includes("今夜の一歩")));
   assert.ok(checkPost(GOOD + "\n" + "あ".repeat(400), "tarot", EXP).errors.some((e) => e.includes("文字数")));
   assert.ok(checkPost(GOOD, "tarot", { card_name: "月", orientation_ja: "正位置" }).errors.some((e) => e.includes("カード名")));
   assert.ok(checkPost(GOOD.replace("あの人は", "鑑定歴10年の私から。あの人は"), "tarot", EXP).errors.some((e) => e.includes("経歴")));

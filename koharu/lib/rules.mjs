@@ -49,13 +49,13 @@ function checkTarot(text, expected) {
     if (m[1] !== expected.card_name) errors.push(`カード名が抽選結果と違う（本文：${m[1]} / 抽選：${expected.card_name}）`);
     if (m[2] !== expected.orientation_ja) errors.push(`正逆が抽選結果と違う（本文：${m[2]} / 抽選：${expected.orientation_ja}）`);
   }
-  const stepCount = (text.match(/今日の一歩/g) || []).length;
-  if (stepCount === 0) errors.push("「🌱今日の一歩：」がない");
-  if (stepCount > 1) errors.push("「今日の一歩」が複数ある（1つだけにする）");
+  const stepCount = (text.match(/今夜の一歩/g) || []).length;
+  if (stepCount === 0) errors.push("「🌱今夜の一歩：」がない");
+  if (stepCount > 1) errors.push("「今夜の一歩」が複数ある（1つだけにする）");
   const last = nonEmpty.at(-1) ?? "";
-  const sm = last.match(/^🌱今日の一歩：(.+)$/);
-  if (!sm) errors.push("最後の行が「🌱今日の一歩：{行動}」になっていない（前向きな一歩で締める）");
-  else if (sm[1].trim().length < 4) errors.push("「今日の一歩」の中身が短すぎる");
+  const sm = last.match(/^🌱今夜の一歩：(.+)$/);
+  if (!sm) errors.push("最後の行が「🌱今夜の一歩：{行動}」になっていない（前向きな一歩で締める）");
+  else if (sm[1].trim().length < 4) errors.push("「今夜の一歩」の中身が短すぎる");
   if (ls[2] !== undefined && ls[2].trim() !== "") errors.push("3行目は空行にする（テンプレートの段落）");
   return errors;
 }

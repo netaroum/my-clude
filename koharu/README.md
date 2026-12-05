@@ -10,7 +10,7 @@
 | `lib/config.mjs` | 投稿スケジュール・曜日テーマ・ペルソナ・逆位置の割合など |
 | `lib/draw.mjs` | 抽選（`crypto.randomInt`）。3日以内の重複は引き直す。結果は `logs/draw_log.jsonl` に追記する |
 | `lib/prompt.mjs` | Claude API に渡すプロンプト（テンプレートとルール） |
-| `lib/rules.mjs` | ルールチェック（NGワード・文字数・「今日の一歩」・テンプレート・抽選結果との一致） |
+| `lib/rules.mjs` | ルールチェック（NGワード・文字数・「今夜の一歩」・テンプレート・抽選結果との一致） |
 | `lib/threads.mjs` | Threads API でテキスト投稿（コンテナ作成→公開） |
 | `lib/posts.mjs` | 投稿ログ `logs/post_log.jsonl`（二重投稿の防止） |
 | `scripts/koharu.mjs` | CLI（plan / write / check / export / due / publish） |
