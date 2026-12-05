@@ -35,7 +35,14 @@ node koharu/scripts/koharu.mjs export --run 2026-12-06_7d
 
 API を使わずに、Claude Code（Skill）や人が `koharu/work/<run>/texts/<slot_id>.txt` を直接書いてもかまいません。チェックと出力は同じ流れで動きます。
 
-Google スプレッドシートには、`drafts_<run>.xlsx`（または `.csv`）を「ファイル → インポート」で取り込みます。
+### Google スプレッドシートへの書き込み
+
+下書きの出力先は [こはる 投稿下書き](https://docs.google.com/spreadsheets/d/14ihnTUQDVp1RDWPKYZ0-V2KizZSEkI-5-siOUnrYjG4/edit) の「下書き」タブです（ID は `koharu/sheets.json`）。
+Claude Code（Google Sheets コネクタを接続したセッション）で、`export` が出力した `drafts_<run>.sheet.json` の `rows` を、
+「下書き」タブの最終行の下に追記します（`append_values`。見出し行はすでにあるので追記しない）。同じ `slot_id` の行がすでにあれば、追記せずにその行を上書きします。
+文字列には先頭に `'` が付いているので、日付・時刻・ID が数値や日付に変換されません。
+
+コネクタが使えない場合は、`drafts_<run>.xlsx`（または `.csv`）を「ファイル → インポート」で取り込みます。
 「確認ステータス」が `OK` になった投稿だけを投稿する想定です（受け入れ条件の確認ステップ）。
 
 ## テスト

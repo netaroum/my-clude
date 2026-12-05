@@ -209,7 +209,13 @@ function cmdExport(opts) {
   const csv = [COLUMNS.join(","), ...rows.map((r) => COLUMNS.map((c) => csvCell(r[c])).join(","))].join("\n");
   fs.writeFileSync(`${base}.csv`, "﻿" + csv + "\n"); // BOM付き：Excel/スプレッドシートで文字化けしない
   fs.writeFileSync(`${base}.json`, JSON.stringify({ columns: COLUMNS, rows }, null, 2) + "\n");
+  // Googleスプレッドシート（コネクタの update_values / append_values）にそのまま渡せる2次元配列。
+  // 日付・時刻・ID が数値や日付に変換されないよう、文字列は先頭に ' を付ける
+  const sheetCell = (c, v) => (c === "文字数" ? v : typeof v === "string" && v !== "" ? `'${v}` : v);
+  const sheetRows = rows.map((r) => COLUMNS.map((c) => sheetCell(c, r[c])));
+  fs.writeFileSync(`${base}.sheet.json`, JSON.stringify({ header: COLUMNS, rows: sheetRows }) + "\n");
   console.log(`→ ${path.relative(process.cwd(), base)}.csv`);
+  console.log(`→ ${path.relative(process.cwd(), base)}.sheet.json（Googleスプレッドシート書き込み用）`);
   try {
     execFileSync("python3", [path.join(path.dirname(new URL(import.meta.url).pathname), "to_xlsx.py"), `${base}.json`, `${base}.xlsx`], { stdio: "inherit" });
   } catch {

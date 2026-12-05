@@ -44,3 +44,4 @@ node koharu/scripts/koharu.mjs check --run <run>   # 例：--run 2026-12-06_7d
 
 合格・不合格の件数と、直した箇所（どの投稿の、どの表現を、なぜ直したか）を短く報告する。
 すべて合格したら `node koharu/scripts/koharu.mjs export --run <run>` で下書きを出力する。
+そのあと `koharu/README.md` の「Google スプレッドシートへの書き込み」の手順で、スプレッドシートの「下書き」タブに追記する。

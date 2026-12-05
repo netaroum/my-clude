@@ -154,7 +154,7 @@ Claude Codeへ：この指示書をもとに、①Threads自動投稿の仕組�
 | 3. 投稿文の生成 | 済（APIでの実行は未検証） | `koharu/lib/prompt.mjs`、`koharu/scripts/koharu.mjs write` |
 | 4. ルールチェックのSkill | 済 | `.claude/skills/koharu-rule-check/`、`koharu/lib/rules.mjs` |
 | 5. Threads APIで予約投稿 | 未着手 | — |
-| 6. ログをGoogleスプレッドシートに記録 | 一部（xlsx/CSVを出力し、手でインポート） | `koharu/output/` |
+| 6. ログをGoogleスプレッドシートに記録 | 一部（下書きはClaude CodeがGoogle Sheetsコネクタで書き込む。投稿ID・投稿後の記録は5と一緒に作る） | 「こはる 投稿下書き」（IDは `koharu/sheets.json`） |
 
 使い方は `koharu/README.md`。
 
@@ -171,4 +171,4 @@ Claude Codeへ：この指示書をもとに、①Threads自動投稿の仕組�
 
 ### 変更履歴
 - 2026-12-05：7章の1〜4を実装。2026-12-06〜12の7日分（本音タロット7本＋星座1本）の下書きを生成し、すべてチェックに合格
-
+- 2026-12-05：Googleスプレッドシート「こはる 投稿下書き」を作成し、7日分の下書きを「下書き」タブに書き込んだ
