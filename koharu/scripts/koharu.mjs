@@ -1,0 +1,231 @@
+#!/usr/bin/env node
+// こはる 自動投稿（指示書 7章 1〜4 ＋ 下書き出力）
+//
+//   node koharu/scripts/koharu.mjs plan   --start 2026-12-06 --days 7   # 抽選して下書きの枠を作る
+//   node koharu/scripts/koharu.mjs write  --run 2026-12-06_7d           # Claude APIで本文を生成（NGなら再生成）
+//   node koharu/scripts/koharu.mjs check  --run 2026-12-06_7d           # ルールチェック
+//   node koharu/scripts/koharu.mjs export --run 2026-12-06_7d           # スプレッドシート用に出力
+//
+// 本文は koharu/work/<run>/texts/<slot_id>.txt に置く。write を使わずに、
+// Claude Code（Skill）や人が直接このファイルを書いてもよい。
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { WORK_DIR, OUTPUT_DIR, addDays, slotsFor } from "../lib/config.mjs";
+import { loadCards, drawTarot, drawZodiac, readDrawLog, findDuplicates, ORIENTATION_JA } from "../lib/draw.mjs";
+import { checkPost } from "../lib/rules.mjs";
+import { SYSTEM_PROMPT, tarotPrompt, zodiacPrompt } from "../lib/prompt.mjs";
+
+const MODEL = "claude-opus-5-5";
+const MAX_ATTEMPTS = 3;
+
+function args() {
+  const [cmd, ...rest] = process.argv.slice(2);
+  const opts = {};
+  for (let i = 0; i < rest.length; i++) {
+    if (rest[i].startsWith("--")) {
+      const key = rest[i].slice(2);
+      const val = rest[i + 1] && !rest[i + 1].startsWith("--") ? rest[++i] : true;
+      opts[key] = val;
+    }
+  }
+  return { cmd, opts };
+}
+
+const runDir = (run) => path.join(WORK_DIR, run);
+const planPath = (run) => path.join(runDir(run), "plan.json");
+const textPath = (run, slotId) => path.join(runDir(run), "texts", `${slotId}.txt`);
+
+function loadPlan(run) {
+  if (!run) throw new Error("--run を指定してください（例：--run 2026-12-06_7d）");
+  return JSON.parse(fs.readFileSync(planPath(run), "utf8"));
+}
+function savePlan(plan) {
+  fs.writeFileSync(planPath(plan.run), JSON.stringify(plan, null, 2) + "\n");
+}
+function readText(run, slotId) {
+  const p = textPath(run, slotId);
+  return fs.existsSync(p) ? fs.readFileSync(p, "utf8").replace(/\s+$/, "") : null;
+}
+
+function expectedOf(post) {
+  return post.type === "tarot"
+    ? { card_name: post.draw.card_name, orientation_ja: ORIENTATION_JA[post.draw.orientation] }
+    : { ranking: post.draw.ranking };
+}
+
+function cardLabel(post) {
+  if (post.type === "tarot") return `${post.draw.card_name}（${ORIENTATION_JA[post.draw.orientation]}）`;
+  return post.draw.ranking.map((r) => `${r.rank}.${r.sign}=${r.card_name}${r.orientation === "reversed" ? "(逆)" : ""}`).join(" / ");
+}
+
+// ---------- plan：抽選 ----------
+function cmdPlan(opts) {
+  const start = opts.start;
+  const days = Number(opts.days ?? 7);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(start ?? "")) throw new Error("--start YYYY-MM-DD を指定してください");
+  const run = `${start}_${days}d`;
+  fs.mkdirSync(path.join(runDir(run), "texts"), { recursive: true });
+  const cards = loadCards();
+  const posts = [];
+  for (let i = 0; i < days; i++) {
+    for (const slot of slotsFor(addDays(start, i))) {
+      const draw = slot.type === "tarot" ? drawTarot(slot, cards) : drawZodiac(slot, cards);
+      const card = slot.type === "tarot" ? cards.find((c) => c.id === draw.card_id) : null;
+      posts.push({
+        ...slot,
+        draw,
+        prompt: slot.type === "tarot" ? tarotPrompt(slot, draw, card) : zodiacPrompt(slot, draw, cards),
+      });
+    }
+  }
+  const plan = { run, start, days, created_at: new Date().toISOString(), posts };
+  savePlan(plan);
+  for (const p of posts) {
+    console.log(`${p.date}(${p.weekday}) ${p.time} ${p.type === "tarot" ? "本音タロット" : "恋が動く星座"}：${cardLabel(p)}${p.draw.reused ? "  ※既存の抽選を再利用" : ""}${p.draw.redraws ? `  ※重複回避で${p.draw.redraws}回引き直し` : ""}`);
+  }
+  console.log(`\n→ ${path.relative(process.cwd(), planPath(run))}`);
+  console.log(`本文は ${path.relative(process.cwd(), path.join(runDir(run), "texts"))}/<slot_id>.txt に書く（write コマンドならAPIで自動生成）`);
+}
+
+// ---------- write：Claude APIで生成 ----------
+async function generateOne(client, post) {
+  const messages = [{ role: "user", content: post.prompt }];
+  let text = "";
+  let result = null;
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    const res = await client.beta.messages.create({
+      model: MODEL,
+      max_tokens: 16000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default", // 安全分類で断られたときは別モデルで続行
+      output_config: { effort: "medium" },
+      system: SYSTEM_PROMPT,
+      messages,
+    });
+    if (res.stop_reason === "refusal") {
+      throw new Error(`生成が断られました（${res.stop_details?.category ?? "unknown"}）`);
+    }
+    text = res.content.filter((b) => b.type === "text").map((b) => b.text).join("").trim();
+    result = checkPost(text, post.type, expectedOf(post));
+    console.log(`  ${post.slot_id} 試行${attempt}：${result.ok ? "OK" : "NG"}（${result.chars}文字）`);
+    if (result.ok) return { text, result, attempts: attempt };
+    // NGなら理由を伝えて再生成（会話は追記のみ）
+    messages.push({ role: "assistant", content: res.content });
+    messages.push({
+      role: "user",
+      content: `ルールチェックで不合格でした。次の点を直して、投稿本文の全文だけをもう一度出力してください。\n- ${result.errors.join("\n- ")}`,
+    });
+  }
+  return { text, result, attempts: MAX_ATTEMPTS };
+}
+
+async function cmdWrite(opts) {
+  const plan = loadPlan(opts.run);
+  let Anthropic;
+  try {
+    ({ default: Anthropic } = await import("@anthropic-ai/sdk"));
+  } catch {
+    throw new Error("@anthropic-ai/sdk がありません。リポジトリ直下で npm install を実行してください");
+  }
+  const client = new Anthropic(); // ANTHROPIC_API_KEY か `ant auth login` の認証を使う
+  for (const post of plan.posts) {
+    const existing = readText(plan.run, post.slot_id);
+    if (existing && !opts.force && checkPost(existing, post.type, expectedOf(post)).ok) {
+      console.log(`  ${post.slot_id}：合格済みの本文があるのでスキップ（--force で作り直し）`);
+      continue;
+    }
+    const { text, result, attempts } = await generateOne(client, post);
+    fs.writeFileSync(textPath(plan.run, post.slot_id), text + "\n");
+    post.generated = { by: MODEL, attempts, at: new Date().toISOString(), ok: result.ok };
+  }
+  savePlan(plan);
+  return cmdCheck(opts);
+}
+
+// ---------- check：ルールチェック ----------
+function runChecks(plan) {
+  return plan.posts.map((post) => {
+    const text = readText(plan.run, post.slot_id);
+    const result = text === null
+      ? { ok: false, chars: 0, errors: ["本文がまだない"] }
+      : checkPost(text, post.type, expectedOf(post));
+    return { post, text, result };
+  });
+}
+
+function cmdCheck(opts) {
+  const plan = loadPlan(opts.run);
+  const rows = runChecks(plan);
+  let failed = 0;
+  for (const { post, result } of rows) {
+    if (!result.ok) failed++;
+    console.log(`${result.ok ? "✅" : "❌"} ${post.slot_id}（${result.chars}文字）`);
+    for (const e of result.errors) console.log(`    - ${e}`);
+  }
+  const dups = findDuplicates(readDrawLog());
+  if (dups.length) {
+    failed++;
+    for (const d of dups) console.log(`❌ 3日以内のカード重複：${d.join(" / ")}`);
+  } else {
+    console.log("✅ 3日以内のカード重複なし");
+  }
+  console.log(failed ? `\n不合格 ${failed} 件` : "\nすべて合格");
+  process.exitCode = failed ? 1 : 0;
+}
+
+// ---------- export：スプレッドシート用 ----------
+const COLUMNS = [
+  "予定日", "曜日", "時刻", "投稿タイプ", "テーマ", "ペルソナ", "カード", "本文", "文字数",
+  "チェック結果", "チェック詳細", "確認ステータス", "確認メモ", "投稿ID", "slot_id",
+];
+
+function csvCell(v) {
+  const s = String(v ?? "");
+  return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+}
+
+function cmdExport(opts) {
+  const plan = loadPlan(opts.run);
+  const rows = runChecks(plan).map(({ post, text, result }) => ({
+    予定日: post.date,
+    曜日: post.weekday,
+    時刻: post.time,
+    投稿タイプ: post.type === "tarot" ? "あの人の本音タロット" : "恋が動く星座",
+    テーマ: post.theme,
+    ペルソナ: post.persona,
+    カード: cardLabel(post),
+    本文: text ?? "",
+    文字数: result.chars,
+    チェック結果: result.ok ? "OK" : "NG",
+    チェック詳細: result.errors.join("\n"),
+    確認ステータス: "未確認", // 人が確認したら「OK」「要修正」に変える（受け入れ条件：確認ステップ）
+    確認メモ: "",
+    投稿ID: post.draw.post_id ?? "",
+    slot_id: post.slot_id,
+  }));
+  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  const base = path.join(OUTPUT_DIR, `drafts_${plan.run}`);
+  const csv = [COLUMNS.join(","), ...rows.map((r) => COLUMNS.map((c) => csvCell(r[c])).join(","))].join("\n");
+  fs.writeFileSync(`${base}.csv`, "﻿" + csv + "\n"); // BOM付き：Excel/スプレッドシートで文字化けしない
+  fs.writeFileSync(`${base}.json`, JSON.stringify({ columns: COLUMNS, rows }, null, 2) + "\n");
+  console.log(`→ ${path.relative(process.cwd(), base)}.csv`);
+  try {
+    execFileSync("python3", [path.join(path.dirname(new URL(import.meta.url).pathname), "to_xlsx.py"), `${base}.json`, `${base}.xlsx`], { stdio: "inherit" });
+  } catch {
+    console.log("（xlsx は作れませんでした。python3 と openpyxl があれば作成されます。CSVはそのまま使えます）");
+  }
+}
+
+const { cmd, opts } = args();
+const commands = { plan: cmdPlan, write: cmdWrite, check: cmdCheck, export: cmdExport };
+if (!commands[cmd]) {
+  console.log("使い方：node koharu/scripts/koharu.mjs <plan|write|check|export> [--start YYYY-MM-DD --days 7 | --run <run>]");
+  process.exit(cmd ? 1 : 0);
+}
+try {
+  await commands[cmd](opts);
+} catch (e) {
+  console.error(`エラー：${e.message}`);
+  process.exit(1);
+}
