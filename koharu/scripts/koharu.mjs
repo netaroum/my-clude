@@ -18,7 +18,7 @@ import { WORK_DIR, OUTPUT_DIR, REQUIRE_REVIEW, DUE_WINDOW_MIN, addDays, slotsFor
 import { readPostLog, appendPostLog, findPosted, sha256, jstToEpoch } from "../lib/posts.mjs";
 import { publishText } from "../lib/threads.mjs";
 import { loadCards, drawTarot, drawZodiac, readDrawLog, findDuplicates, ORIENTATION_JA } from "../lib/draw.mjs";
-import { checkPost } from "../lib/rules.mjs";
+import { checkPost, countChars as countCharsOf } from "../lib/rules.mjs";
 import { SYSTEM_PROMPT, tarotPrompt, zodiacPrompt } from "../lib/prompt.mjs";
 
 const MODEL = "claude-opus-5-5";
@@ -185,6 +185,12 @@ const COLUMNS = [
   "チェック結果", "チェック詳細", "確認ステータス", "確認メモ", "投稿ID", "slot_id",
 ];
 
+// 「反応」タブの列。L〜P は手入力（のちにインサイトAPIで自動化）、Q は数式、R は返信の内容などのメモ
+const REACTION_COLUMNS = [
+  "slot_id", "予定日", "曜日", "時刻", "投稿タイプ", "ペルソナ", "カード", "正逆", "文字数", "投稿ID",
+  "計測日時", "閲覧数", "いいね", "返信", "再投稿", "引用", "反応率", "メモ（返信の内容など）",
+];
+
 function csvCell(v) {
   const s = String(v ?? "");
   return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
@@ -218,7 +224,17 @@ function cmdExport(opts) {
   // 日付・時刻・ID が数値や日付に変換されないよう、文字列は先頭に ' を付ける
   const sheetCell = (c, v) => (c === "文字数" ? v : typeof v === "string" && v !== "" ? `'${v}` : v);
   const sheetRows = rows.map((r) => COLUMNS.map((c) => sheetCell(c, r[c])));
-  fs.writeFileSync(`${base}.sheet.json`, JSON.stringify({ header: COLUMNS, rows: sheetRows }) + "\n");
+  // 「反応」タブ用：投稿ごとに1行。数字（L〜P列）は投稿の24時間後に記録する。反応率（Q列）はシートの数式で出す
+  const reactionRows = plan.posts.map((post) => [
+    `'${post.slot_id}`, `'${post.date}`, `'${post.weekday}`, `'${post.time}`,
+    post.type === "tarot" ? "'あの人の本音タロット" : "'恋が動く星座",
+    `'${post.persona}`,
+    post.type === "tarot" ? `'${post.draw.card_name}` : "'（12枚）",
+    post.type === "tarot" ? `'${ORIENTATION_JA[post.draw.orientation]}` : "'—",
+    countCharsOf(readText(plan.run, post.slot_id) ?? ""),
+    findPosted(post.slot_id)?.post_id ? `'${findPosted(post.slot_id).post_id}` : "",
+  ]);
+  fs.writeFileSync(`${base}.sheet.json`, JSON.stringify({ header: COLUMNS, rows: sheetRows, reaction_header: REACTION_COLUMNS, reaction_rows: reactionRows }) + "\n");
   console.log(`→ ${path.relative(process.cwd(), base)}.csv`);
   console.log(`→ ${path.relative(process.cwd(), base)}.sheet.json（Googleスプレッドシート書き込み用）`);
   try {

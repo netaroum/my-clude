@@ -1,6 +1,10 @@
 {
   "spreadsheetId": "14ihnTUQDVp1RDWPKYZ0-V2KizZSEkI-5-siOUnrYjG4",
   "title": "こはる 投稿下書き",
-  "sheet": "下書き",
-  "url": "https://docs.google.com/spreadsheets/d/14ihnTUQDVp1RDWPKYZ0-V2KizZSEkI-5-siOUnrYjG4/edit"
+  "url": "https://docs.google.com/spreadsheets/d/14ihnTUQDVp1RDWPKYZ0-V2KizZSEkI-5-siOUnrYjG4/edit",
+  "tabs": {
+    "下書き": 0,
+    "反応": 1,
+    "分析": 2
+  }
 }
