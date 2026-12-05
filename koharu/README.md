@@ -2,7 +2,7 @@
 
 指示書：[`docs/koharu_auto_post_spec.md`](../docs/koharu_auto_post_spec.md)。仕様の変更は指示書に書いてから、ここのコードに反映する。
 
-現在できるのは指示書7章の1〜4と、下書きの出力までです（Threadsへの投稿はまだしない）。
+指示書7章の1〜4と、下書きのスプレッドシート出力ができます。Threadsへの投稿（7章5）は作ってありますが、まだ実際には投稿していません（トークン未設定）。
 
 | ファイル | 役割 |
 |---|---|
@@ -11,9 +11,12 @@
 | `lib/draw.mjs` | 抽選（`crypto.randomInt`）。3日以内の重複は引き直す。結果は `logs/draw_log.jsonl` に追記する |
 | `lib/prompt.mjs` | Claude API に渡すプロンプト（テンプレートとルール） |
 | `lib/rules.mjs` | ルールチェック（NGワード・文字数・「今日の一歩」・テンプレート・抽選結果との一致） |
-| `scripts/koharu.mjs` | CLI（plan / write / check / export） |
+| `lib/threads.mjs` | Threads API でテキスト投稿（コンテナ作成→公開） |
+| `lib/posts.mjs` | 投稿ログ `logs/post_log.jsonl`（二重投稿の防止） |
+| `scripts/koharu.mjs` | CLI（plan / write / check / export / due / publish） |
 | `scripts/to_xlsx.py` | 下書きを xlsx にする（確認ステータスのプルダウン付き） |
 | `../.claude/skills/koharu-rule-check/` | ルールチェックの Skill |
+| `../.claude/skills/koharu-operate/` | 定期運用の Skill（週次の下書き作成、投稿時の処理） |
 
 ## 使い方
 
@@ -44,6 +47,24 @@ Claude Code（Google Sheets コネクタを接続したセッション）で、`
 
 コネクタが使えない場合は、`drafts_<run>.xlsx`（または `.csv`）を「ファイル → インポート」で取り込みます。
 「確認ステータス」が `OK` になった投稿だけを投稿する想定です（受け入れ条件の確認ステップ）。
+
+## 投稿（7章5）
+
+```bash
+# いま投稿する枠（予定時刻の10分前〜60分後で、未投稿のもの）
+node koharu/scripts/koharu.mjs due
+
+# 試運転：投稿する内容を表示するだけ（Threads API は呼ばない）
+node koharu/scripts/koharu.mjs publish --run 2026-12-06_7d --slot 2026-12-06_tarot --approved
+
+# 本番：実際に投稿する
+node koharu/scripts/koharu.mjs publish --run 2026-12-06_7d --slot 2026-12-06_tarot --approved --live
+```
+
+- 確認ステップ（`lib/config.mjs` の `REQUIRE_REVIEW = true`）のあいだは、スプレッドシートで「確認ステータス＝OK」を確かめたうえで `--approved` を付けます。やめるときは `false` にします。
+- ルールチェックが NG の本文、投稿済みの枠は投稿しません。結果は `logs/post_log.jsonl` に残ります。
+- 本番には `THREADS_USER_ID`（環境変数）と Threads のアクセストークンが必要です。トークンは、クラウド環境の秘密情報として保存するか、環境変数 `THREADS_ACCESS_TOKEN` で渡します。
+- Threads API の仕様は、この環境から公式ドキュメントを読めなかったため未確認です（`lib/threads.mjs` の冒頭）。最初の本番投稿の前に確かめます。
 
 ## テスト
 

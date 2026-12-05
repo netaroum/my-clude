@@ -153,8 +153,8 @@ Claude Codeへ：この指示書をもとに、①Threads自動投稿の仕組�
 | 2. 抽選スクリプト | 済 | `koharu/lib/draw.mjs`、ログは `koharu/logs/draw_log.jsonl` |
 | 3. 投稿文の生成 | 済（APIでの実行は未検証） | `koharu/lib/prompt.mjs`、`koharu/scripts/koharu.mjs write` |
 | 4. ルールチェックのSkill | 済 | `.claude/skills/koharu-rule-check/`、`koharu/lib/rules.mjs` |
-| 5. Threads APIで予約投稿 | 未着手 | — |
-| 6. ログをGoogleスプレッドシートに記録 | 一部（下書きはClaude CodeがGoogle Sheetsコネクタで書き込む。投稿ID・投稿後の記録は5と一緒に作る） | 「こはる 投稿下書き」（IDは `koharu/sheets.json`） |
+| 5. Threads APIで予約投稿 | 作成済み・未稼働（トークン未設定、APIの仕様は未確認。定期実行も未設定） | `koharu/lib/threads.mjs`、`koharu.mjs due / publish`、`.claude/skills/koharu-operate/` |
+| 6. ログをGoogleスプレッドシートに記録 | 済（下書きと、投稿後の投稿ID・投稿済みを、Claude CodeがGoogle Sheetsコネクタで書き込む。投稿ログは `koharu/logs/post_log.jsonl`） | 「こはる 投稿下書き」（IDは `koharu/sheets.json`） |
 
 使い方は `koharu/README.md`。
 
@@ -169,6 +169,11 @@ Claude Codeへ：この指示書をもとに、①Threads自動投稿の仕組�
 - 下書きの列：予定日／曜日／時刻／投稿タイプ／テーマ／ペルソナ／カード／本文／文字数／チェック結果／チェック詳細／確認ステータス（未確認・OK・要修正・投稿済み）／確認メモ／投稿ID
 - NGワードの一覧は `koharu/lib/rules.mjs` の `NG_RULES`。6章のNGに加えて「急かす表現」（急いで／今すぐ〜しないと）も機械でチェックする。特定の人や有名人への言及は機械では判定できないので、Skillで目視確認する
 
+- 予約投稿は Threads の予約機能ではなく、予定時刻に定期実行で `due` → `publish` を行う方式にする（CCR のスケジュール実行で `koharu-operate` Skill を動かす想定）
+- 確認ステップ：`koharu/lib/config.mjs` の `REQUIRE_REVIEW`（いまは `true`）。`true` のあいだは、スプレッドシートの確認ステータスが OK の投稿だけを出す
+- 二重投稿の防止：投稿ログに投稿済みの枠は `publish` が止める。失敗した投稿は自動で再試行しない
+
 ### 変更履歴
 - 2026-12-05：7章の1〜4を実装。2026-12-06〜12の7日分（本音タロット7本＋星座1本）の下書きを生成し、すべてチェックに合格
 - 2026-12-05：Googleスプレッドシート「こはる 投稿下書き」を作成し、7日分の下書きを「下書き」タブに書き込んだ
+- 2026-12-05：Threads投稿（due / publish、試運転が初期設定）と、定期運用のSkill（koharu-operate）を作成。実際の投稿と定期実行の設定はまだ

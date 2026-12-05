@@ -5,13 +5,18 @@
 //   node koharu/scripts/koharu.mjs write  --run 2026-12-06_7d           # Claude APIで本文を生成（NGなら再生成）
 //   node koharu/scripts/koharu.mjs check  --run 2026-12-06_7d           # ルールチェック
 //   node koharu/scripts/koharu.mjs export --run 2026-12-06_7d           # スプレッドシート用に出力
+//   node koharu/scripts/koharu.mjs due                                  # いま投稿する枠を一覧（未投稿のみ）
+//   node koharu/scripts/koharu.mjs publish --run <run> --slot <slot_id> [--approved] [--live]
+//                                       # 投稿。--live がなければ試運転で、Threads API は呼ばない
 //
 // 本文は koharu/work/<run>/texts/<slot_id>.txt に置く。write を使わずに、
 // Claude Code（Skill）や人が直接このファイルを書いてもよい。
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { WORK_DIR, OUTPUT_DIR, addDays, slotsFor } from "../lib/config.mjs";
+import { WORK_DIR, OUTPUT_DIR, REQUIRE_REVIEW, DUE_WINDOW_MIN, addDays, slotsFor } from "../lib/config.mjs";
+import { readPostLog, appendPostLog, findPosted, sha256, jstToEpoch } from "../lib/posts.mjs";
+import { publishText } from "../lib/threads.mjs";
 import { loadCards, drawTarot, drawZodiac, readDrawLog, findDuplicates, ORIENTATION_JA } from "../lib/draw.mjs";
 import { checkPost } from "../lib/rules.mjs";
 import { SYSTEM_PROMPT, tarotPrompt, zodiacPrompt } from "../lib/prompt.mjs";
@@ -201,7 +206,7 @@ function cmdExport(opts) {
     チェック詳細: result.errors.join("\n"),
     確認ステータス: "未確認", // 人が確認したら「OK」「要修正」に変える（受け入れ条件：確認ステップ）
     確認メモ: "",
-    投稿ID: post.draw.post_id ?? "",
+    投稿ID: findPosted(post.slot_id)?.post_id ?? "",
     slot_id: post.slot_id,
   }));
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
@@ -223,10 +228,61 @@ function cmdExport(opts) {
   }
 }
 
+// ---------- due：いま投稿する枠 ----------
+function allPlans() {
+  if (!fs.existsSync(WORK_DIR)) return [];
+  return fs.readdirSync(WORK_DIR).filter((d) => fs.existsSync(planPath(d))).map((d) => loadPlan(d));
+}
+
+function cmdDue(opts) {
+  const now = opts.at ? Date.parse(opts.at) : Date.now();
+  if (Number.isNaN(now)) throw new Error("--at は ISO 形式で指定してください（例：2026-12-06T21:00:00+09:00）");
+  const posted = readPostLog();
+  const due = [];
+  for (const plan of allPlans()) {
+    for (const post of plan.posts) {
+      const t = jstToEpoch(post.date, post.time);
+      const inWindow = now >= t - DUE_WINDOW_MIN.before * 60_000 && now <= t + DUE_WINDOW_MIN.after * 60_000;
+      if (inWindow && !findPosted(post.slot_id, posted)) due.push({ run: plan.run, slot_id: post.slot_id, at: `${post.date} ${post.time}` });
+    }
+  }
+  console.log(JSON.stringify(due, null, 2));
+}
+
+// ---------- publish：Threadsに投稿 ----------
+async function cmdPublish(opts) {
+  const plan = loadPlan(opts.run);
+  const post = plan.posts.find((p) => p.slot_id === opts.slot);
+  if (!post) throw new Error(`--slot ${opts.slot} が ${plan.run} にありません`);
+  const already = findPosted(post.slot_id);
+  if (already) throw new Error(`投稿済みです（投稿ID：${already.post_id}、${already.posted_at}）。二重投稿はしません`);
+  const text = readText(plan.run, post.slot_id);
+  if (text === null) throw new Error("本文がありません");
+  const result = checkPost(text, post.type, expectedOf(post));
+  if (!result.ok) throw new Error(`ルールチェックが NG のため投稿しません：\n- ${result.errors.join("\n- ")}`);
+  if (REQUIRE_REVIEW && !opts.approved) {
+    throw new Error("確認ステップが有効です。スプレッドシートの「確認ステータス」が OK であることを確かめてから --approved を付けてください");
+  }
+  if (!opts.live) {
+    console.log(`【試運転】次の内容を投稿します（--live を付けると実際に投稿します）：\n\n${text}\n\n（${result.chars}文字・チェックOK）`);
+    return;
+  }
+  const base = { slot_id: post.slot_id, run: plan.run, scheduled: `${post.date} ${post.time}`, text_sha256: sha256(text) };
+  try {
+    const { postId, containerId } = await publishText(text);
+    const entry = { ...base, status: "posted", post_id: postId, container_id: containerId, posted_at: new Date().toISOString() };
+    appendPostLog(entry);
+    console.log(JSON.stringify(entry));
+  } catch (e) {
+    appendPostLog({ ...base, status: "failed", error: e.message, failed_at: new Date().toISOString() });
+    throw e;
+  }
+}
+
 const { cmd, opts } = args();
-const commands = { plan: cmdPlan, write: cmdWrite, check: cmdCheck, export: cmdExport };
+const commands = { plan: cmdPlan, write: cmdWrite, check: cmdCheck, export: cmdExport, due: cmdDue, publish: cmdPublish };
 if (!commands[cmd]) {
-  console.log("使い方：node koharu/scripts/koharu.mjs <plan|write|check|export> [--start YYYY-MM-DD --days 7 | --run <run>]");
+  console.log("使い方：node koharu/scripts/koharu.mjs <plan|write|check|export|due|publish> [--start YYYY-MM-DD --days 7 | --run <run>]");
   process.exit(cmd ? 1 : 0);
 }
 try {

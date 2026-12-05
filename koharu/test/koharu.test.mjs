@@ -73,3 +73,34 @@ test("NGワード・今日の一歩なし・文字数オーバー・抽選と違
   assert.ok(checkPost(GOOD.replace("あの人は", "鑑定歴10年の私から。あの人は"), "tarot", EXP).errors.some((e) => e.includes("経歴")));
   assert.deepEqual(checkPost(GOOD.replace("返事の速さ", "恋バナの聞き役5年の私から。返事の速さ"), "tarot", EXP).errors, []);
 });
+
+const { publishText, ThreadsError } = await import("../lib/threads.mjs");
+const { findPosted, jstToEpoch } = await import("../lib/posts.mjs");
+
+test("Threads投稿：コンテナ作成→公開の2段階で、投稿IDを返す（偽のfetch）", async () => {
+  const calls = [];
+  const fakeFetch = async (url, init) => {
+    calls.push({ url, body: Object.fromEntries(init.body) });
+    const id = url.endsWith("/threads") ? "container-1" : "post-9";
+    return { ok: true, status: 200, json: async () => ({ id }) };
+  };
+  const r = await publishText("テスト", { fetchImpl: fakeFetch, waitMs: 0, env: { THREADS_USER_ID: "123", THREADS_ACCESS_TOKEN: "tok" } });
+  assert.deepEqual(r, { postId: "post-9", containerId: "container-1" });
+  assert.equal(calls[0].url, "https://graph.threads.net/v1.0/123/threads");
+  assert.deepEqual(calls[0].body, { media_type: "TEXT", text: "テスト", access_token: "tok" });
+  assert.equal(calls[1].url, "https://graph.threads.net/v1.0/123/threads_publish");
+  assert.deepEqual(calls[1].body, { creation_id: "container-1", access_token: "tok" });
+});
+
+test("Threads投稿：APIエラーとユーザーID未設定はエラーにする", async () => {
+  const errFetch = async () => ({ ok: false, status: 400, json: async () => ({ error: { message: "bad" } }) });
+  await assert.rejects(publishText("x", { fetchImpl: errFetch, waitMs: 0, env: { THREADS_USER_ID: "1" } }), ThreadsError);
+  await assert.rejects(publishText("x", { fetchImpl: errFetch, waitMs: 0, env: {} }), /THREADS_USER_ID/);
+});
+
+test("投稿ログ：失敗した行は投稿済みに数えない／日本時間の変換", () => {
+  const log = [{ slot_id: "a", status: "failed" }, { slot_id: "b", status: "posted", post_id: "9" }];
+  assert.equal(findPosted("a", log), null);
+  assert.equal(findPosted("b", log).post_id, "9");
+  assert.equal(new Date(jstToEpoch("2026-12-06", "21:00")).toISOString(), "2026-12-06T12:00:00.000Z");
+});

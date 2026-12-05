@@ -6,12 +6,20 @@ import { fileURLToPath } from "node:url";
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const CARDS_PATH = path.join(ROOT, "data", "tarot_major.json");
 export const DRAW_LOG_PATH = process.env.KOHARU_DRAW_LOG ?? path.join(ROOT, "logs", "draw_log.jsonl");
+export const POST_LOG_PATH = process.env.KOHARU_POST_LOG ?? path.join(ROOT, "logs", "post_log.jsonl");
 export const OUTPUT_DIR = path.join(ROOT, "output");
 export const WORK_DIR = path.join(ROOT, "work");
 
 export const REVERSED_RATE = 0.3; // 逆位置は3割程度
 export const DEDUPE_DAYS = 3;     // 同じカードが3日以内にかぶったら引き直す
 export const MAX_CHARS = 500;     // Threadsの上限
+
+// 受け入れ条件：最初の1週間は「生成→スプレッドシートに下書き→人が確認→投稿」。
+// true のあいだは、スプレッドシートで「確認ステータス＝OK」の投稿だけを公開する（publish に --approved が必要）。
+// 確認ステップをやめるときは false にして、指示書10章にも書く。
+export const REQUIRE_REVIEW = true;
+// due コマンドが「いま投稿する枠」とみなす範囲（予定時刻の何分前〜何分後まで）
+export const DUE_WINDOW_MIN = { before: 10, after: 60 };
 
 export const PERSONAS = {
   saki: "さき（31歳・会社員）交際3年、プロポーズの気配なし。周りの結婚ラッシュで焦る。「当たる」より背中を押してほしい",
