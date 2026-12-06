@@ -50,6 +50,8 @@ Claude Code（Google Sheets コネクタを接続したセッション）で、`
 
 ## 投稿（7章5）
 
+**いまは手動で投稿する運用です**（`lib/config.mjs` の `POST_MODE = "manual"`）。スプレッドシートの本文をコピーして、予定時刻にThreadsアプリから投稿し、確認ステータスを「投稿済み」にします。以下の自動投稿は、トークンを用意して `"auto"` に切り替えてから使います。
+
 ```bash
 # いま投稿する枠（予定時刻の10分前〜60分後で、未投稿のもの）
 node koharu/scripts/koharu.mjs due

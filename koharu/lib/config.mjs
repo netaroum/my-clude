@@ -18,6 +18,8 @@ export const MAX_CHARS = 500;     // Threadsの上限
 // true のあいだは、スプレッドシートで「確認ステータス＝OK」の投稿だけを公開する（publish に --approved が必要）。
 // 確認ステップをやめるときは false にして、指示書10章にも書く。
 export const REQUIRE_REVIEW = true;
+// 投稿のしかた。"manual"＝自分でThreadsに投稿する（いま）／"auto"＝Threads APIで自動投稿（トークンが必要）
+export const POST_MODE = "manual";
 // Threads の「AIで作成」ラベル（is_made_with_ai）。付けるかはユーザーが決める（指示書10章）
 export const THREADS_AI_LABEL = false;
 // due コマンドが「いま投稿する枠」とみなす範囲（予定時刻の何分前〜何分後まで）

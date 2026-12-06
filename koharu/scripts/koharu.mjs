@@ -16,7 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { WORK_DIR, OUTPUT_DIR, REQUIRE_REVIEW, DUE_WINDOW_MIN, THREADS_AI_LABEL, addDays, slotsFor } from "../lib/config.mjs";
+import { WORK_DIR, OUTPUT_DIR, REQUIRE_REVIEW, POST_MODE, DUE_WINDOW_MIN, THREADS_AI_LABEL, addDays, slotsFor } from "../lib/config.mjs";
 import { readPostLog, appendPostLog, findPosted, sha256, jstToEpoch } from "../lib/posts.mjs";
 import { publishText, whoami, getInsights } from "../lib/threads.mjs";
 import { loadCards, drawTarot, drawZodiac, readDrawLog, findDuplicates, ORIENTATION_JA } from "../lib/draw.mjs";
@@ -289,6 +289,9 @@ async function cmdPublish(opts) {
   if (!result.ok) throw new Error(`ルールチェックが NG のため投稿しません：\n- ${result.errors.join("\n- ")}`);
   if (REQUIRE_REVIEW && !opts.approved) {
     throw new Error("確認ステップが有効です。スプレッドシートの「確認ステータス」が OK であることを確かめてから --approved を付けてください");
+  }
+  if (opts.live && POST_MODE !== "auto") {
+    throw new Error("いまは手動投稿の運用です（lib/config.mjs の POST_MODE = \"manual\"）。自動投稿にするときは指示書を直してから \"auto\" にします");
   }
   if (!opts.live) {
     console.log(`【試運転】次の内容を投稿します（--live を付けると実際に投稿します）：\n\n${text}\n\n（${result.chars}文字・チェックOK）`);
