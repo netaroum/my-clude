@@ -18,8 +18,12 @@ export const NG_RULES = [
 // 経歴で唯一使ってよい表現
 const ALLOWED_CAREER = "恋バナの聞き役5年";
 
+// Threads の数え方：ふつうの文字は1文字、絵文字は UTF-8 のバイト数（例：🌱は4）で数える（公式ドキュメント）
+const EMOJI_PART = /[\p{Extended_Pictographic}\u200d\ufe0f\u{1F3FB}-\u{1F3FF}]/u;
 export function countChars(text) {
-  return [...text].length; // 絵文字もサロゲートペアを1文字として数える
+  let n = 0;
+  for (const ch of text) n += EMOJI_PART.test(ch) ? Buffer.byteLength(ch, "utf8") : 1;
+  return n;
 }
 
 function lines(text) {

@@ -8,18 +8,29 @@
 //   node koharu/scripts/koharu.mjs due                                  # いま投稿する枠を一覧（未投稿のみ）
 //   node koharu/scripts/koharu.mjs publish --run <run> --slot <slot_id> [--approved] [--live]
 //                                       # 投稿。--live がなければ試運転で、Threads API は呼ばない
+//   node koharu/scripts/koharu.mjs whoami                               # トークンの持ち主（ユーザーID）を確認（読み取りだけ）
+//   node koharu/scripts/koharu.mjs insights --slot <slot_id>            # 投稿の反応を取得（読み取りだけ）
 //
 // 本文は koharu/work/<run>/texts/<slot_id>.txt に置く。write を使わずに、
 // Claude Code（Skill）や人が直接このファイルを書いてもよい。
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { WORK_DIR, OUTPUT_DIR, REQUIRE_REVIEW, DUE_WINDOW_MIN, addDays, slotsFor } from "../lib/config.mjs";
+import { WORK_DIR, OUTPUT_DIR, REQUIRE_REVIEW, DUE_WINDOW_MIN, THREADS_AI_LABEL, addDays, slotsFor } from "../lib/config.mjs";
 import { readPostLog, appendPostLog, findPosted, sha256, jstToEpoch } from "../lib/posts.mjs";
-import { publishText } from "../lib/threads.mjs";
+import { publishText, whoami, getInsights } from "../lib/threads.mjs";
 import { loadCards, drawTarot, drawZodiac, readDrawLog, findDuplicates, ORIENTATION_JA } from "../lib/draw.mjs";
 import { checkPost, countChars as countCharsOf } from "../lib/rules.mjs";
 import { SYSTEM_PROMPT, tarotPrompt, zodiacPrompt } from "../lib/prompt.mjs";
+
+// Node の fetch は HTTPS_PROXY を読まないので、プロキシ環境では NODE_USE_ENV_PROXY=1 で自分を起動し直す
+if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
+  const { spawnSync } = await import("node:child_process");
+  const r = spawnSync(process.execPath, ["--no-warnings", ...process.argv.slice(1)], {
+    stdio: "inherit", env: { ...process.env, NODE_USE_ENV_PROXY: "1" },
+  });
+  process.exit(r.status ?? 1);
+}
 
 const MODEL = "claude-opus-5-5";
 const MAX_ATTEMPTS = 3;
@@ -285,7 +296,7 @@ async function cmdPublish(opts) {
   }
   const base = { slot_id: post.slot_id, run: plan.run, scheduled: `${post.date} ${post.time}`, text_sha256: sha256(text) };
   try {
-    const { postId, containerId } = await publishText(text);
+    const { postId, containerId } = await publishText(text, { aiLabel: THREADS_AI_LABEL });
     const entry = { ...base, status: "posted", post_id: postId, container_id: containerId, posted_at: new Date().toISOString() };
     appendPostLog(entry);
     console.log(JSON.stringify(entry));
@@ -295,10 +306,24 @@ async function cmdPublish(opts) {
   }
 }
 
+// ---------- whoami / insights：読み取りだけ ----------
+async function cmdWhoami() {
+  const me = await whoami();
+  console.log(JSON.stringify(me));
+  console.log(`THREADS_USER_ID=${me.id}（@${me.username}）`);
+}
+
+async function cmdInsights(opts) {
+  const posted = findPosted(opts.slot);
+  if (!posted) throw new Error(`${opts.slot} は投稿ログにありません`);
+  const m = await getInsights(posted.post_id);
+  console.log(JSON.stringify({ slot_id: opts.slot, post_id: posted.post_id, measured_at: new Date().toISOString(), ...m }));
+}
+
 const { cmd, opts } = args();
-const commands = { plan: cmdPlan, write: cmdWrite, check: cmdCheck, export: cmdExport, due: cmdDue, publish: cmdPublish };
+const commands = { plan: cmdPlan, write: cmdWrite, check: cmdCheck, export: cmdExport, due: cmdDue, publish: cmdPublish, whoami: cmdWhoami, insights: cmdInsights };
 if (!commands[cmd]) {
-  console.log("使い方：node koharu/scripts/koharu.mjs <plan|write|check|export|due|publish> [--start YYYY-MM-DD --days 7 | --run <run>]");
+  console.log("使い方：node koharu/scripts/koharu.mjs <plan|write|check|export|due|publish|whoami|insights> [--start YYYY-MM-DD --days 7 | --run <run>]");
   process.exit(cmd ? 1 : 0);
 }
 try {

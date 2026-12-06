@@ -95,19 +95,40 @@ test("「待つ」寄りのカードは、期限か小さな行動を添える�
 const { publishText, ThreadsError } = await import("../lib/threads.mjs");
 const { findPosted, jstToEpoch } = await import("../lib/posts.mjs");
 
-test("Threads投稿：コンテナ作成→公開の2段階で、投稿IDを返す（偽のfetch）", async () => {
+test("Threads投稿：コンテナ作成→状態確認→公開で、投稿IDを返す（偽のfetch）", async () => {
   const calls = [];
+  let polls = 0;
   const fakeFetch = async (url, init) => {
-    calls.push({ url, body: Object.fromEntries(init.body) });
+    calls.push({ url, method: init.method, body: init.body ? Object.fromEntries(init.body) : null });
+    if (init.method === "GET") return { ok: true, status: 200, json: async () => ({ status: polls++ === 0 ? "IN_PROGRESS" : "FINISHED", id: "container-1" }) };
     const id = url.endsWith("/threads") ? "container-1" : "post-9";
     return { ok: true, status: 200, json: async () => ({ id }) };
   };
-  const r = await publishText("テスト", { fetchImpl: fakeFetch, waitMs: 0, env: { THREADS_USER_ID: "123", THREADS_ACCESS_TOKEN: "tok" } });
+  const r = await publishText("テスト", { fetchImpl: fakeFetch, waitMs: 0, pollMs: 0, env: { THREADS_USER_ID: "123", THREADS_ACCESS_TOKEN: "tok" } });
   assert.deepEqual(r, { postId: "post-9", containerId: "container-1" });
-  assert.equal(calls[0].url, "https://graph.threads.net/v1.0/123/threads");
+  assert.equal(calls[0].url, "https://graph.threads.com/v1.0/123/threads");
   assert.deepEqual(calls[0].body, { media_type: "TEXT", text: "テスト", access_token: "tok" });
-  assert.equal(calls[1].url, "https://graph.threads.net/v1.0/123/threads_publish");
-  assert.deepEqual(calls[1].body, { creation_id: "container-1", access_token: "tok" });
+  assert.equal(calls[1].url, "https://graph.threads.com/v1.0/container-1?fields=status%2Cerror_message&access_token=tok");
+  assert.equal(calls.length, 4);
+  assert.equal(calls[3].url, "https://graph.threads.com/v1.0/123/threads_publish");
+  assert.deepEqual(calls[3].body, { creation_id: "container-1", access_token: "tok" });
+});
+
+test("Threads投稿：コンテナがERRORなら公開しない", async () => {
+  const calls = [];
+  const f = async (url, init) => {
+    calls.push(url);
+    if (init.method === "GET") return { ok: true, status: 200, json: async () => ({ status: "ERROR", error_message: "x" }) };
+    return { ok: true, status: 200, json: async () => ({ id: "c" }) };
+  };
+  await assert.rejects(publishText("x", { fetchImpl: f, waitMs: 0, pollMs: 0, env: { THREADS_USER_ID: "1" } }), /ERROR/);
+  assert.ok(!calls.some((u) => u.includes("threads_publish")));
+});
+
+test("Threadsの文字数：絵文字はUTF-8のバイト数で数える", async () => {
+  const { countChars } = await import("../lib/rules.mjs");
+  assert.equal(countChars("あいう"), 3);
+  assert.equal(countChars("🌱今夜"), 6);
 });
 
 test("Threads投稿：APIエラーとユーザーID未設定はエラーにする", async () => {

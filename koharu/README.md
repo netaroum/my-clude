@@ -64,7 +64,9 @@ node koharu/scripts/koharu.mjs publish --run 2026-12-06_7d --slot 2026-12-06_tar
 - 確認ステップ（`lib/config.mjs` の `REQUIRE_REVIEW = true`）のあいだは、スプレッドシートで「確認ステータス＝OK」を確かめたうえで `--approved` を付けます。やめるときは `false` にします。
 - ルールチェックが NG の本文、投稿済みの枠は投稿しません。結果は `logs/post_log.jsonl` に残ります。
 - 本番には `THREADS_USER_ID`（環境変数）と Threads のアクセストークンが必要です。トークンは、クラウド環境の秘密情報として保存するか、環境変数 `THREADS_ACCESS_TOKEN` で渡します。
-- Threads API の仕様は、この環境から公式ドキュメントを読めなかったため未確認です（`lib/threads.mjs` の冒頭）。最初の本番投稿の前に確かめます。
+- Threads API の仕様は 2026-12-06 に公式ドキュメントで確認しました（`lib/threads.mjs` の冒頭）。
+- トークンを入れたら、まず `node koharu/scripts/koharu.mjs whoami` で接続とユーザーIDを確かめます（読み取りだけ）。出てきた ID を `THREADS_USER_ID` にします。
+- 投稿の反応は `node koharu/scripts/koharu.mjs insights --slot <slot_id>` で取れます。
 
 ## 反応の記録と分析（指示書11章）
 
