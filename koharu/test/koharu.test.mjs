@@ -74,6 +74,24 @@ test("NGワード・今夜の一歩なし・文字数オーバー・抽選と違
   assert.deepEqual(checkPost(GOOD.replace("返事の速さ", "恋バナの聞き役5年の私から。返事の速さ"), "tarot", EXP).errors, []);
 });
 
+test("霊感商法・焦らせる言葉を検出し、ふつうの言い回しは通す", () => {
+  for (const w of ["お祓い", "波動修正", "パワーストーン", "施術", "残り1枠", "今だけ限定", "先着"]) {
+    assert.ok(checkPost(GOOD.replace("返事の速さ", `${w}。返事の速さ`), "tarot", EXP).errors.some((e) => e.includes("霊感商法") || e.includes("急かす")), w);
+  }
+  assert.deepEqual(checkPost(GOOD.replace("返事の速さ", "今だけは自分を甘やかして。返事の速さ"), "tarot", EXP).errors, []);
+});
+
+test("「待つ」寄りのカードは、期限か小さな行動を添える指示がプロンプトに入る", async () => {
+  const { tarotPrompt } = await import("../lib/prompt.mjs");
+  const cards = loadCards();
+  const slot = slotsFor("2027-01-05").find((x) => x.type === "tarot");
+  const hanged = cards.find((c) => c.name === "吊るされた男");
+  const sun = cards.find((c) => c.name === "太陽");
+  assert.ok(hanged.upright.wait);
+  assert.match(tarotPrompt(slot, { orientation: "upright" }, hanged), /待つ期限/);
+  assert.doesNotMatch(tarotPrompt(slot, { orientation: "upright" }, sun), /待つ期限/);
+});
+
 const { publishText, ThreadsError } = await import("../lib/threads.mjs");
 const { findPosted, jstToEpoch } = await import("../lib/posts.mjs");
 
