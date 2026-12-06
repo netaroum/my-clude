@@ -17,6 +17,10 @@ description: 占いアカウント「背中を押す恋タロット｜こはる�
 3. `koharu-rule-check` Skill の手順で、すべて合格するまでチェックと書き直しを繰り返す。
 4. `node koharu/scripts/koharu.mjs export --run <run>` を実行する。`drafts_<run>.sheet.json` の `rows` を「下書き」タブに、`reaction_rows` を「反応」タブ（A〜J列）に `append_values` で追記する（見出し行は追記しない。「反応」タブの反応率は数式が自動で広がる）。追記の前に `get_values` で O 列（slot_id）を読み、同じ slot_id がすでにある行は追記しない。
 5. 変更をコミットしてプッシュする（抽選ログ `koharu/logs/draw_log.jsonl` を次回の重複回避に使うため）。
+6. 投稿5分前の確認連絡（定期実行）の指示文を、新しい週の本文に差し替える。定期実行のセッションにはリポジトリがないので、本文を指示文に直接入れている。
+   - `node koharu/scripts/koharu.mjs reminder --run <run> --type tarot` の出力で、定期実行「こはる 投稿5分前の確認（毎日19:00の本音タロット）」（`trig_01Xe9s996KXdPq1qpqBSJCBf`）の prompt を `update_trigger` で差し替える
+   - `--type zodiac` の出力で「こはる 投稿5分前の確認（月曜6:30の星座）」（`trig_01Wyo33eVzqcxGsSyHJmxQEx`）を差し替える
+   - 本文をシートで直したとき（手順 B の書き戻しをしたとき）も、同じように差し替える
 
 ## B. 投稿時：予定時刻になった投稿を出す
 

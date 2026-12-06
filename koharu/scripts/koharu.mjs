@@ -8,6 +8,7 @@
 //   node koharu/scripts/koharu.mjs due                                  # いま投稿する枠を一覧（未投稿のみ）
 //   node koharu/scripts/koharu.mjs publish --run <run> --slot <slot_id> [--approved] [--live]
 //                                       # 投稿。--live がなければ試運転で、Threads API は呼ばない
+//   node koharu/scripts/koharu.mjs reminder --run <run> --type tarot|zodiac  # 投稿5分前の確認連絡（定期実行）に入れる指示文を出力
 //   node koharu/scripts/koharu.mjs whoami                               # トークンの持ち主（ユーザーID）を確認（読み取りだけ）
 //   node koharu/scripts/koharu.mjs insights --slot <slot_id>            # 投稿の反応を取得（読み取りだけ）
 //
@@ -309,6 +310,38 @@ async function cmdPublish(opts) {
   }
 }
 
+// ---------- reminder：投稿5分前の確認連絡（定期実行）の指示文 ----------
+// 定期実行のセッションにはリポジトリがないので、その週の本文を指示文に直接書き込む。
+// 週次で下書きを作ったら、この出力で定期実行の指示文を差し替える（koharu-operate Skill の A）。
+function cmdReminder(opts) {
+  const type = opts.type ?? "tarot";
+  const label = type === "tarot" ? "19:00 本音タロット" : "6:30『今週、恋が動く星座』";
+  const runs = opts.run ? [loadPlan(opts.run)] : allPlans();
+  const items = [];
+  for (const plan of runs) for (const post of plan.posts) {
+    if (post.type !== type) continue;
+    const text = readText(plan.run, post.slot_id);
+    if (text !== null) items.push({ date: post.date, text });
+  }
+  items.sort((a, b) => a.date.localeCompare(b.date));
+  const body = items.map((i) => `=== ${i.date} ===\n${i.text}\n=== ここまで ===`).join("\n\n");
+  console.log(`あなたは占いアカウント「背中を押す恋タロット｜こはる」の投稿リマインダーです。本人は5分後に、Threadsアプリから手動で投稿します（${label}）。その本文をスマホに届けるのが仕事です。リポジトリやファイルは使いません。
+
+手順：
+1. 日本時間の今日の日付を YYYY-MM-DD で求める（\`TZ=Asia/Tokyo date +%F\`）。
+2. 下の「本文一覧」から、今日の日付の本文を探す。
+3. 見つかったら、PushNotification でスマホに通知し、返信にも同じ内容を書く：
+   - 1行目：「🔔 5分後（${label}）の投稿です」
+   - 本文の全文を、一字も変えず、改行もそのままにして載せる（返信ではコードブロックに入れる）
+   - 最後に「投稿したら、シートの確認ステータスを『投稿済み』にしてください。シートで本文を直していた場合は、シートの本文を使ってください」
+4. 見つからなければ「今日の下書きがまだ設定されていません。『来週分を作って』と声をかけてください」とだけ通知する。
+
+やってはいけないこと：Threadsへの投稿、ファイルの変更、本文の書き換え。
+
+本文一覧：
+${body || "（なし）"}`);
+}
+
 // ---------- whoami / insights：読み取りだけ ----------
 async function cmdWhoami() {
   const me = await whoami();
@@ -324,9 +357,9 @@ async function cmdInsights(opts) {
 }
 
 const { cmd, opts } = args();
-const commands = { plan: cmdPlan, write: cmdWrite, check: cmdCheck, export: cmdExport, due: cmdDue, publish: cmdPublish, whoami: cmdWhoami, insights: cmdInsights };
+const commands = { plan: cmdPlan, write: cmdWrite, check: cmdCheck, export: cmdExport, due: cmdDue, publish: cmdPublish, reminder: cmdReminder, whoami: cmdWhoami, insights: cmdInsights };
 if (!commands[cmd]) {
-  console.log("使い方：node koharu/scripts/koharu.mjs <plan|write|check|export|due|publish|whoami|insights> [--start YYYY-MM-DD --days 7 | --run <run>]");
+  console.log("使い方：node koharu/scripts/koharu.mjs <plan|write|check|export|due|publish|reminder|whoami|insights> [--start YYYY-MM-DD --days 7 | --run <run>]");
   process.exit(cmd ? 1 : 0);
 }
 try {
