@@ -80,7 +80,7 @@ export function slotsFor(date) {
   const t = THEMES[wd];
   slots.push({ date, time: TIMES.tarot, type: "tarot", theme: t.theme, persona: t.persona });
   if (wd === 6) {
-    // 週1本の問いかけ投稿（2026-12-07 決定、12/19 から）。読者が自分の経験で答えられる問い。カードは引かない
+    // 週1本の問いかけ投稿（2026-12-07 決定、12/12 から）。読者が自分の経験で答えられる問い。カードは引かない
     slots.push({ date, time: TIMES.question, type: "question", theme: "恋バナの問いかけ（聞き役）", persona: "all" });
   }
   return slots.map((s) => ({ ...s, weekday: WEEKDAY_JA[wd], slot_id: `${date}_${s.type}` }));

@@ -334,7 +334,7 @@ function cmdReminder(opts) {
   const type = opts.type ?? "tarot";
   const label = { tarot: "19:00 本音タロット", zodiac: "6:30『今週、恋が動く星座』", question: "土曜21:30 恋バナの問いかけ" }[type];
   if (!label) throw new Error("--type は tarot / zodiac / question");
-  // 問いかけ投稿は 12/19 から。本文のない土曜は通知しない（毎週の予定ではないことがあるため）
+  // 本文のない土曜は通知しない
   const notFound = type === "question"
     ? "4. 見つからなければ、通知も返信もせずに終える。"
     : "4. 見つからなければ「今日の下書きがまだ設定されていません。『来週分を作って』と声をかけてください」とだけ通知する。";
