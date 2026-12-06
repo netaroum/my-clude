@@ -43,7 +43,10 @@ const THEMES = {
 };
 
 // 投稿時刻（日本時間）。変えるときは指示書3章も直す
-export const TIMES = { tarot: "19:00", zodiac: "06:30" };
+export const TIMES = { tarot: "19:00", zodiac: "06:30", question: "21:30" };
+
+// 投稿タイプの表示名
+export const TYPE_LABEL = { tarot: "あの人の本音タロット", zodiac: "恋が動く星座", question: "恋バナの問いかけ" };
 
 export const WEEKDAY_JA = ["日", "月", "火", "水", "木", "金", "土"];
 
@@ -76,5 +79,9 @@ export function slotsFor(date) {
   }
   const t = THEMES[wd];
   slots.push({ date, time: TIMES.tarot, type: "tarot", theme: t.theme, persona: t.persona });
+  if (wd === 6) {
+    // 週1本の問いかけ投稿（2026-12-07 決定、12/19 から）。読者が自分の経験で答えられる問い。カードは引かない
+    slots.push({ date, time: TIMES.question, type: "question", theme: "恋バナの問いかけ（聞き役）", persona: "all" });
+  }
   return slots.map((s) => ({ ...s, weekday: WEEKDAY_JA[wd], slot_id: `${date}_${s.type}` }));
 }

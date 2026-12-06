@@ -91,6 +91,23 @@ function checkZodiac(text, expected) {
   return errors;
 }
 
+export const QUESTION_CLOSING = "よかったら、リプで教えてね👇";
+export const QUESTION_MAX_CHARS = 300;
+
+function checkQuestion(text) {
+  const errors = [];
+  const ls = lines(text).map((l) => l.trimEnd());
+  const nonEmpty = ls.filter((l) => l.trim() !== "");
+  const firstPara = [];
+  for (const l of ls) { if (l.trim() === "") break; firstPara.push(l); }
+  if (!/[？?]$/.test(firstPara.at(-1) ?? "")) errors.push("最初の段落（問いかけ）が「？」で終わっていない");
+  if (nonEmpty.at(-1) !== QUESTION_CLOSING) errors.push(`最後の行が「${QUESTION_CLOSING}」になっていない`);
+  if (/今夜の一歩|【あの人の本音】|正位置|逆位置/.test(text)) errors.push("問いかけ投稿に占いの結果（カード・今夜の一歩）が入っている");
+  if (countChars(text) > QUESTION_MAX_CHARS) errors.push(`問いかけ投稿は短く（${countChars(text)} / ${QUESTION_MAX_CHARS}文字）`);
+  if (/(名前|連絡先|LINE|住んで|どこに住)/.test(text)) errors.push("個人が特定される情報を聞いていないか確認（名前・連絡先・住まい）");
+  return errors;
+}
+
 /**
  * 投稿文をチェックする。
  * @param {string} text 本文
@@ -106,6 +123,7 @@ export function checkPost(text, type, expected) {
   errors.push(...checkNg(text));
   if (type === "tarot") errors.push(...checkTarot(text, expected));
   else if (type === "zodiac") errors.push(...checkZodiac(text, expected));
+  else if (type === "question") errors.push(...checkQuestion(text));
   else errors.push(`不明な投稿タイプ：${type}`);
   return { ok: errors.length === 0, chars, errors };
 }

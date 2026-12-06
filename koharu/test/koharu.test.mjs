@@ -143,3 +143,17 @@ test("投稿ログ：失敗した行は投稿済みに数えない／日本時�
   assert.equal(findPosted("b", log).post_id, "9");
   assert.equal(new Date(jstToEpoch("2026-12-06", "21:00")).toISOString(), "2026-12-06T12:00:00.000Z");
 });
+
+test("問いかけ投稿：土曜だけ21:30の枠ができ、形のチェックが効く", async () => {
+  const { slotsFor } = await import("../lib/config.mjs");
+  const sat = slotsFor("2026-12-19").find((s) => s.type === "question");
+  assert.equal(sat?.time, "21:30");
+  assert.equal(slotsFor("2026-12-18").some((s) => s.type === "question"), false);
+  const Q = "好きな人からの返信、何時間来なかったら不安になる？\n\nわたしは3時間くらいで、そわそわしちゃいます。どんな答えでも大丈夫です\n\nよかったら、リプで教えてね👇";
+  assert.deepEqual(checkPost(Q, "question", {}).errors, []);
+  assert.ok(checkPost(Q.replace("不安になる？", "不安になる"), "question", {}).errors.some((e) => e.includes("？")));
+  assert.ok(checkPost(Q.replace("よかったら、リプで教えてね👇", "おやすみなさい"), "question", {}).errors.some((e) => e.includes("最後の行")));
+  assert.ok(checkPost(Q.replace("どんな答えでも", "今だけ限定で。どんな答えでも"), "question", {}).errors.some((e) => e.includes("急かす")));
+  const { questionPrompt } = await import("../lib/prompt.mjs");
+  assert.ok(questionPrompt({ date: "2026-12-19", weekday: "土", time: "21:30" }, ["前の問い？"]).includes("  - 前の問い？"));
+});

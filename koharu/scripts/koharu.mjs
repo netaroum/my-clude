@@ -8,7 +8,7 @@
 //   node koharu/scripts/koharu.mjs due                                  # いま投稿する枠を一覧（未投稿のみ）
 //   node koharu/scripts/koharu.mjs publish --run <run> --slot <slot_id> [--approved] [--live]
 //                                       # 投稿。--live がなければ試運転で、Threads API は呼ばない
-//   node koharu/scripts/koharu.mjs reminder --run <run> --type tarot|zodiac  # 投稿5分前の確認連絡（定期実行）に入れる指示文を出力
+//   node koharu/scripts/koharu.mjs reminder --run <run> --type tarot|zodiac|question  # 投稿5分前の確認連絡（定期実行）に入れる指示文を出力
 //   node koharu/scripts/koharu.mjs whoami                               # トークンの持ち主（ユーザーID）を確認（読み取りだけ）
 //   node koharu/scripts/koharu.mjs insights --slot <slot_id>            # 投稿の反応を取得（読み取りだけ）
 //
@@ -17,12 +17,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { WORK_DIR, OUTPUT_DIR, REQUIRE_REVIEW, POST_MODE, DUE_WINDOW_MIN, THREADS_AI_LABEL, addDays, slotsFor } from "../lib/config.mjs";
+import { TYPE_LABEL, WORK_DIR, OUTPUT_DIR, REQUIRE_REVIEW, POST_MODE, DUE_WINDOW_MIN, THREADS_AI_LABEL, addDays, slotsFor } from "../lib/config.mjs";
 import { readPostLog, appendPostLog, findPosted, sha256, jstToEpoch } from "../lib/posts.mjs";
 import { publishText, whoami, getInsights } from "../lib/threads.mjs";
 import { loadCards, drawTarot, drawZodiac, readDrawLog, findDuplicates, ORIENTATION_JA } from "../lib/draw.mjs";
 import { checkPost, countChars as countCharsOf } from "../lib/rules.mjs";
-import { SYSTEM_PROMPT, tarotPrompt, zodiacPrompt } from "../lib/prompt.mjs";
+import { SYSTEM_PROMPT, tarotPrompt, zodiacPrompt, questionPrompt } from "../lib/prompt.mjs";
 
 // Node の fetch は HTTPS_PROXY を読まないので、プロキシ環境では NODE_USE_ENV_PROXY=1 で自分を起動し直す
 if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
@@ -66,12 +66,25 @@ function readText(run, slotId) {
 }
 
 function expectedOf(post) {
+  if (post.type === "question") return {};
   return post.type === "tarot"
     ? { card_name: post.draw.card_name, orientation_ja: ORIENTATION_JA[post.draw.orientation] }
     : { ranking: post.draw.ranking };
 }
 
+/** これまでに書いた問いかけ投稿の、問いの部分（重複を避けるためにプロンプトへ渡す） */
+function pastQuestions() {
+  const qs = [];
+  for (const plan of allPlans()) for (const post of plan.posts) {
+    if (post.type !== "question") continue;
+    const t = readText(plan.run, post.slot_id);
+    if (t) qs.push(t.split("\n\n")[0].replace(/\n/g, " "));
+  }
+  return qs;
+}
+
 function cardLabel(post) {
+  if (post.type === "question") return "—";
   if (post.type === "tarot") return `${post.draw.card_name}（${ORIENTATION_JA[post.draw.orientation]}）`;
   return post.draw.ranking.map((r) => `${r.rank}.${r.sign}=${r.card_name}${r.orientation === "reversed" ? "(逆)" : ""}`).join(" / ");
 }
@@ -87,6 +100,10 @@ function cmdPlan(opts) {
   const posts = [];
   for (let i = 0; i < days; i++) {
     for (const slot of slotsFor(addDays(start, i))) {
+      if (slot.type === "question") {
+        posts.push({ ...slot, draw: null, prompt: questionPrompt(slot, pastQuestions()) });
+        continue;
+      }
       const draw = slot.type === "tarot" ? drawTarot(slot, cards) : drawZodiac(slot, cards);
       const card = slot.type === "tarot" ? cards.find((c) => c.id === draw.card_id) : null;
       posts.push({
@@ -99,7 +116,7 @@ function cmdPlan(opts) {
   const plan = { run, start, days, created_at: new Date().toISOString(), posts };
   savePlan(plan);
   for (const p of posts) {
-    console.log(`${p.date}(${p.weekday}) ${p.time} ${p.type === "tarot" ? "本音タロット" : "恋が動く星座"}：${cardLabel(p)}${p.draw.reused ? "  ※既存の抽選を再利用" : ""}${p.draw.redraws ? `  ※重複回避で${p.draw.redraws}回引き直し` : ""}`);
+    console.log(`${p.date}(${p.weekday}) ${p.time} ${TYPE_LABEL[p.type]}：${cardLabel(p)}${p.draw?.reused ? "  ※既存の抽選を再利用" : ""}${p.draw?.redraws ? `  ※重複回避で${p.draw.redraws}回引き直し` : ""}`);
   }
   console.log(`\n→ ${path.relative(process.cwd(), planPath(run))}`);
   console.log(`本文は ${path.relative(process.cwd(), path.join(runDir(run), "texts"))}/<slot_id>.txt に書く（write コマンドならAPIで自動生成）`);
@@ -214,7 +231,7 @@ function cmdExport(opts) {
     予定日: post.date,
     曜日: post.weekday,
     時刻: post.time,
-    投稿タイプ: post.type === "tarot" ? "あの人の本音タロット" : "恋が動く星座",
+    投稿タイプ: TYPE_LABEL[post.type],
     テーマ: post.theme,
     ペルソナ: post.persona,
     カード: cardLabel(post),
@@ -239,9 +256,9 @@ function cmdExport(opts) {
   // 「反応」タブ用：投稿ごとに1行。数字（L〜P列）は投稿の24時間後に記録する。反応率（Q列）はシートの数式で出す
   const reactionRows = plan.posts.map((post) => [
     `'${post.slot_id}`, `'${post.date}`, `'${post.weekday}`, `'${post.time}`,
-    post.type === "tarot" ? "'あの人の本音タロット" : "'恋が動く星座",
+    `'${TYPE_LABEL[post.type]}`,
     `'${post.persona}`,
-    post.type === "tarot" ? `'${post.draw.card_name}` : "'（12枚）",
+    post.type === "tarot" ? `'${post.draw.card_name}` : post.type === "zodiac" ? "'（12枚）" : "'—",
     post.type === "tarot" ? `'${ORIENTATION_JA[post.draw.orientation]}` : "'—",
     countCharsOf(readText(plan.run, post.slot_id) ?? ""),
     findPosted(post.slot_id)?.post_id ? `'${findPosted(post.slot_id).post_id}` : "",
@@ -315,7 +332,12 @@ async function cmdPublish(opts) {
 // 週次で下書きを作ったら、この出力で定期実行の指示文を差し替える（koharu-operate Skill の A）。
 function cmdReminder(opts) {
   const type = opts.type ?? "tarot";
-  const label = type === "tarot" ? "19:00 本音タロット" : "6:30『今週、恋が動く星座』";
+  const label = { tarot: "19:00 本音タロット", zodiac: "6:30『今週、恋が動く星座』", question: "土曜21:30 恋バナの問いかけ" }[type];
+  if (!label) throw new Error("--type は tarot / zodiac / question");
+  // 問いかけ投稿は 12/19 から。本文のない土曜は通知しない（毎週の予定ではないことがあるため）
+  const notFound = type === "question"
+    ? "4. 見つからなければ、通知も返信もせずに終える。"
+    : "4. 見つからなければ「今日の下書きがまだ設定されていません。『来週分を作って』と声をかけてください」とだけ通知する。";
   const runs = opts.run ? [loadPlan(opts.run)] : allPlans();
   const items = [];
   for (const plan of runs) for (const post of plan.posts) {
@@ -335,7 +357,7 @@ function cmdReminder(opts) {
    - 本文の全文を、一字も変えず、改行もそのままにして載せる（返信ではコードブロックに入れる）
    - 続けて「投稿するときに、トピック『恋占い』を付けてください」
    - 最後に「投稿したら、シートの確認ステータスを『投稿済み』にしてください。シートで本文を直していた場合は、シートの本文を使ってください」
-4. 見つからなければ「今日の下書きがまだ設定されていません。『来週分を作って』と声をかけてください」とだけ通知する。
+${notFound}
 
 やってはいけないこと：Threadsへの投稿、ファイルの変更、本文の書き換え。
 
