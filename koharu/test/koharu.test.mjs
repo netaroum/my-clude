@@ -75,7 +75,7 @@ test("NGワード・今夜の一歩なし・文字数オーバー・抽選と違
 });
 
 test("霊感商法・焦らせる言葉を検出し、ふつうの言い回しは通す", () => {
-  for (const w of ["お祓い", "波動修正", "パワーストーン", "施術", "残り1枠", "今だけ限定", "先着"]) {
+  for (const w of ["お祓い", "波動修正", "パワーストーン", "施術", "残り1枠", "今だけ限定", "先着", "ラストチャンス", "セール中"]) {
     assert.ok(checkPost(GOOD.replace("返事の速さ", `${w}。返事の速さ`), "tarot", EXP).errors.some((e) => e.includes("霊感商法") || e.includes("急かす")), w);
   }
   assert.deepEqual(checkPost(GOOD.replace("返事の速さ", "今だけは自分を甘やかして。返事の速さ"), "tarot", EXP).errors, []);
