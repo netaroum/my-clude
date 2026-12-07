@@ -20,7 +20,7 @@ import { execFileSync } from "node:child_process";
 import { TYPE_LABEL, WORK_DIR, OUTPUT_DIR, REQUIRE_REVIEW, POST_MODE, DUE_WINDOW_MIN, THREADS_AI_LABEL, addDays, slotsFor } from "../lib/config.mjs";
 import { readPostLog, appendPostLog, findPosted, sha256, jstToEpoch } from "../lib/posts.mjs";
 import { publishText, whoami, getInsights } from "../lib/threads.mjs";
-import { loadCards, drawTarot, drawZodiac, readDrawLog, findDuplicates, ORIENTATION_JA } from "../lib/draw.mjs";
+import { loadCards, drawTarot, drawZodiac, drawReplyCard, readDrawLog, findDuplicates, ORIENTATION_JA } from "../lib/draw.mjs";
 import { checkPost, countChars as countCharsOf } from "../lib/rules.mjs";
 import { SYSTEM_PROMPT, tarotPrompt, zodiacPrompt, questionPrompt } from "../lib/prompt.mjs";
 
@@ -379,10 +379,22 @@ async function cmdInsights(opts) {
   console.log(JSON.stringify({ slot_id: opts.slot, post_id: posted.post_id, measured_at: new Date().toISOString(), ...m }));
 }
 
+// ---------- reply-card：リプへのお返しに1枚引く ----------
+function cmdReplyCard(opts) {
+  if (!opts.slot || !opts.who) throw new Error("--slot <slot_id> --who <リプした人の表示名> を指定してください");
+  const cards = loadCards();
+  const d = drawReplyCard(opts.slot, opts.who, cards);
+  const m = cards.find((c) => c.id === d.card_id)[d.orientation];
+  console.log(`${opts.who} さん：${d.card_name}（${ORIENTATION_JA[d.orientation]}）${d.reused ? "  ※前に引いたカードをそのまま使う" : ""}`);
+  console.log(`キーワード：${m.keywords.join("・")}`);
+  console.log(`あの人の気持ち：${m.feeling}`);
+  console.log(`一歩のヒント：${m.step}${m.wait ? "（待つ寄りのカード。期限か小さな行動を添える）" : ""}`);
+}
+
 const { cmd, opts } = args();
-const commands = { plan: cmdPlan, write: cmdWrite, check: cmdCheck, export: cmdExport, due: cmdDue, publish: cmdPublish, reminder: cmdReminder, whoami: cmdWhoami, insights: cmdInsights };
+const commands = { plan: cmdPlan, write: cmdWrite, check: cmdCheck, export: cmdExport, due: cmdDue, publish: cmdPublish, reminder: cmdReminder, "reply-card": cmdReplyCard, whoami: cmdWhoami, insights: cmdInsights };
 if (!commands[cmd]) {
-  console.log("使い方：node koharu/scripts/koharu.mjs <plan|write|check|export|due|publish|reminder|whoami|insights> [--start YYYY-MM-DD --days 7 | --run <run>]");
+  console.log("使い方：node koharu/scripts/koharu.mjs <plan|write|check|export|due|publish|reminder|reply-card|whoami|insights> [--start YYYY-MM-DD --days 7 | --run <run>]");
   process.exit(cmd ? 1 : 0);
 }
 try {

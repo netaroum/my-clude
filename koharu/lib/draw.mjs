@@ -120,3 +120,18 @@ export function findDuplicates(log = readDrawLog()) {
   }
   return dups;
 }
+
+/**
+ * リプへのお返し用に1枚引く（2026-12-12 の問いかけ投稿から）。
+ * 本音タロットの重複チェックには混ぜないので、別のログに残す。同じ人（slot＋who）には引き直さない。
+ */
+export function drawReplyCard(slotId, who, cards = loadCards(), logPath = path.join(path.dirname(DRAW_LOG_PATH), "reply_card_log.jsonl")) {
+  const log = fs.existsSync(logPath) ? fs.readFileSync(logPath, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : [];
+  const existing = log.find((e) => e.slot_id === slotId && e.who === who);
+  if (existing) return { ...existing, reused: true };
+  const card = cards[randomInt(0, cards.length)];
+  const entry = { slot_id: slotId, who, card_id: card.id, card_name: card.name, orientation: drawOrientation(), drawn_at: new Date().toISOString() };
+  fs.mkdirSync(path.dirname(logPath), { recursive: true });
+  fs.appendFileSync(logPath, JSON.stringify(entry) + "\n");
+  return entry;
+}

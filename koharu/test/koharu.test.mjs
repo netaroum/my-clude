@@ -157,6 +157,8 @@ test("問いかけ投稿：土曜だけ21:30の枠ができ、形のチェック
   const N = "好きな人からの返信、\n何時間来なかったら不安になりますか？\n\n①1時間で、もうそわそわ\n②3時間くらいまでは平気\n③半日なら待てる\n④1日来なくても気にならない\n\n私は②。\n\nよかったら、番号でリプしてね👇";
   assert.deepEqual(checkPost(N, "question", {}).errors, []);
   assert.ok(checkPost(N.replace("番号でリプしてね", "リプで教えてね"), "question", {}).errors.some((e) => e.includes("最後の行")));
+  assert.deepEqual(checkPost(N.replace("私は②。", "私は②。相手の名前やイニシャルは書かなくて大丈夫です。"), "question", {}).errors, []);
+  assert.ok(checkPost(N.replace("私は②。", "私は②。気になる相手のイニシャルをコメントしてください。"), "question", {}).errors.some((e) => e.includes("個人")));
   const { questionPrompt } = await import("../lib/prompt.mjs");
   assert.ok(questionPrompt({ date: "2026-12-19", weekday: "土", time: "21:30" }, ["前の問い？"]).includes("  - 前の問い？"));
 });

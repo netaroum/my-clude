@@ -112,7 +112,8 @@ function checkQuestion(text) {
   }
   if (/今夜の一歩|【あの人の本音】|正位置|逆位置/.test(text)) errors.push("問いかけ投稿に占いの結果（カード・今夜の一歩）が入っている");
   if (countChars(text) > QUESTION_MAX_CHARS) errors.push(`問いかけ投稿は短く（${countChars(text)} / ${QUESTION_MAX_CHARS}文字）`);
-  if (/(名前|連絡先|LINE|住んで|どこに住)/.test(text)) errors.push("個人が特定される情報を聞いていないか確認（名前・連絡先・住まい）");
+  // 名前・イニシャル・連絡先・住まいを「書いて／教えて」と頼んでいたら止める（「書かなくて大丈夫」は通す）
+  if (/(名前|イニシャル|連絡先|LINE|どこに住|住んでいる)[^。\n]{0,12}(教えて|書いて|コメントして|送って|ください)/.test(text)) errors.push("個人が特定される情報（名前・イニシャル・連絡先・住まい）を聞いている");
   return errors;
 }
 
