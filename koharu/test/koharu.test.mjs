@@ -154,6 +154,9 @@ test("問いかけ投稿：土曜だけ21:30の枠ができ、形のチェック
   assert.ok(checkPost(Q.replace("不安になる？", "不安になる"), "question", {}).errors.some((e) => e.includes("？")));
   assert.ok(checkPost(Q.replace("よかったら、リプで教えてね👇", "おやすみなさい"), "question", {}).errors.some((e) => e.includes("最後の行")));
   assert.ok(checkPost(Q.replace("どんな答えでも", "今だけ限定で。どんな答えでも"), "question", {}).errors.some((e) => e.includes("急かす")));
+  const N = "好きな人からの返信、\n何時間来なかったら不安になりますか？\n\n①1時間で、もうそわそわ\n②3時間くらいまでは平気\n③半日なら待てる\n④1日来なくても気にならない\n\n私は②。\n\nよかったら、番号でリプしてね👇";
+  assert.deepEqual(checkPost(N, "question", {}).errors, []);
+  assert.ok(checkPost(N.replace("番号でリプしてね", "リプで教えてね"), "question", {}).errors.some((e) => e.includes("最後の行")));
   const { questionPrompt } = await import("../lib/prompt.mjs");
   assert.ok(questionPrompt({ date: "2026-12-19", weekday: "土", time: "21:30" }, ["前の問い？"]).includes("  - 前の問い？"));
 });

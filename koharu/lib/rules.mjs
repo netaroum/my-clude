@@ -92,6 +92,8 @@ function checkZodiac(text, expected) {
 }
 
 export const QUESTION_CLOSING = "よかったら、リプで教えてね👇";
+// 番号の選択肢を付けたとき（2026-12-12 から試す）
+export const QUESTION_CLOSING_NUMBERED = "よかったら、番号でリプしてね👇";
 export const QUESTION_MAX_CHARS = 300;
 
 function checkQuestion(text) {
@@ -101,7 +103,13 @@ function checkQuestion(text) {
   const firstPara = [];
   for (const l of ls) { if (l.trim() === "") break; firstPara.push(l); }
   if (!/[？?]$/.test(firstPara.at(-1) ?? "")) errors.push("最初の段落（問いかけ）が「？」で終わっていない");
-  if (nonEmpty.at(-1) !== QUESTION_CLOSING) errors.push(`最後の行が「${QUESTION_CLOSING}」になっていない`);
+  const numbered = /^[①②③④⑤]/m.test(text);
+  const closing = numbered ? QUESTION_CLOSING_NUMBERED : QUESTION_CLOSING;
+  if (nonEmpty.at(-1) !== closing) errors.push(`最後の行が「${closing}」になっていない`);
+  if (numbered) {
+    const choices = ls.filter((l) => /^[①②③④⑤]/.test(l));
+    if (choices.length < 3 || choices.length > 5) errors.push(`選択肢は3〜4個に（今は${choices.length}個）`);
+  }
   if (/今夜の一歩|【あの人の本音】|正位置|逆位置/.test(text)) errors.push("問いかけ投稿に占いの結果（カード・今夜の一歩）が入っている");
   if (countChars(text) > QUESTION_MAX_CHARS) errors.push(`問いかけ投稿は短く（${countChars(text)} / ${QUESTION_MAX_CHARS}文字）`);
   if (/(名前|連絡先|LINE|住んで|どこに住)/.test(text)) errors.push("個人が特定される情報を聞いていないか確認（名前・連絡先・住まい）");
