@@ -91,6 +91,19 @@ function checkZodiac(text, expected) {
   return errors;
 }
 
+export const TEASER_CLOSING = "よかったら、夜にまた来てくださいね🌙";
+
+function checkTeaser(text, cardNames = []) {
+  const errors = [];
+  const nonEmpty = lines(text).map((l) => l.trimEnd()).filter((l) => l.trim() !== "");
+  if (nonEmpty.at(-1) !== TEASER_CLOSING) errors.push(`最後の行が「${TEASER_CLOSING}」になっていない`);
+  if (!nonEmpty.some((l) => l.startsWith("今夜19時、") && l.includes("カードで1枚引きます"))) errors.push("「今夜19時、〜をカードで1枚引きます🃏」の行がない");
+  if (/【あの人の本音】|正位置|逆位置|今夜の一歩/.test(text) || cardNames.some((n) => text.includes(n))) errors.push("予告にカードの名前や結果が入っている");
+  if (/見逃さないで|見ないと損|お見逃し/.test(text)) errors.push("焦らせる書き方（見逃さないで など）");
+  if (countChars(text) > 250) errors.push(`お昼の予告は短く（${countChars(text)} / 250文字）`);
+  return errors;
+}
+
 export const QUESTION_CLOSING = "よかったら、リプで教えてね👇";
 // 番号の選択肢を付けたとき（2026-12-12 から試す）
 export const QUESTION_CLOSING_NUMBERED = "よかったら、番号でリプしてね👇";
@@ -133,6 +146,7 @@ export function checkPost(text, type, expected) {
   if (type === "tarot") errors.push(...checkTarot(text, expected));
   else if (type === "zodiac") errors.push(...checkZodiac(text, expected));
   else if (type === "question") errors.push(...checkQuestion(text));
+  else if (type === "teaser") errors.push(...checkTeaser(text, expected?.card_names ?? []));
   else errors.push(`不明な投稿タイプ：${type}`);
   return { ok: errors.length === 0, chars, errors };
 }

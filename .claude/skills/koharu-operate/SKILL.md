@@ -20,6 +20,7 @@ description: 占いアカウント「背中を押す恋タロット｜こはる�
 6. 投稿5分前の確認連絡（定期実行）の指示文を、新しい週の本文に差し替える。定期実行のセッションにはリポジトリがないので、本文を指示文に直接入れている。
    - `node koharu/scripts/koharu.mjs reminder --run <run> --type tarot` の出力で、定期実行「こはる 投稿5分前の確認（毎日19:00の本音タロット）」（`trig_01Xe9s996KXdPq1qpqBSJCBf`）の prompt を `update_trigger` で差し替える
    - `--type zodiac` の出力で「こはる 投稿5分前の確認（月曜6:30の星座）」（`trig_01Wyo33eVzqcxGsSyHJmxQEx`）を差し替える
+   - `--type teaser` の出力で「こはる 投稿5分前の確認（12:15のお昼の予告・月曜以外）」（`trig_013RDRWDMwSUwMccqZfyFtAt`）を差し替える
    - `--type question` の出力で「こはる 投稿5分前の確認（土曜21:30の問いかけ）」（`trig_012m89Kgu5zeiSYKoWwxdbWE`。本文がない土曜は通知しない）を差し替える
    - 問いかけ投稿（土曜21:30）にはカードがない。本文はプロンプトどおりに書き、`check` で形を確かめる
    - 問いかけ投稿へのリプをユーザーが送ってきたら、1人ずつ `node koharu/scripts/koharu.mjs reply-card --slot <slot_id> --who <表示名>` でカードを引く（自分で選ばない・引き直さない）。カードの意味をもとに、責めない・断定しない・急かさない一言（2〜3行）を作り、`check` と同じNGを目で確かめてから渡す。リプ欄への書き込みは本人がする

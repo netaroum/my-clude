@@ -8,7 +8,7 @@
 //   node koharu/scripts/koharu.mjs due                                  # いま投稿する枠を一覧（未投稿のみ）
 //   node koharu/scripts/koharu.mjs publish --run <run> --slot <slot_id> [--approved] [--live]
 //                                       # 投稿。--live がなければ試運転で、Threads API は呼ばない
-//   node koharu/scripts/koharu.mjs reminder --run <run> --type tarot|zodiac|question  # 投稿5分前の確認連絡（定期実行）に入れる指示文を出力
+//   node koharu/scripts/koharu.mjs reminder --run <run> --type tarot|zodiac|question|teaser  # 投稿5分前の確認連絡（定期実行）に入れる指示文を出力
 //   node koharu/scripts/koharu.mjs whoami                               # トークンの持ち主（ユーザーID）を確認（読み取りだけ）
 //   node koharu/scripts/koharu.mjs insights --slot <slot_id>            # 投稿の反応を取得（読み取りだけ）
 //
@@ -22,7 +22,7 @@ import { readPostLog, appendPostLog, findPosted, sha256, jstToEpoch } from "../l
 import { publishText, whoami, getInsights } from "../lib/threads.mjs";
 import { loadCards, drawTarot, drawZodiac, drawReplyCard, readDrawLog, findDuplicates, ORIENTATION_JA } from "../lib/draw.mjs";
 import { checkPost, countChars as countCharsOf } from "../lib/rules.mjs";
-import { SYSTEM_PROMPT, tarotPrompt, zodiacPrompt, questionPrompt } from "../lib/prompt.mjs";
+import { SYSTEM_PROMPT, tarotPrompt, zodiacPrompt, questionPrompt, teaserPrompt } from "../lib/prompt.mjs";
 
 // Node の fetch は HTTPS_PROXY を読まないので、プロキシ環境では NODE_USE_ENV_PROXY=1 で自分を起動し直す
 if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
@@ -67,6 +67,7 @@ function readText(run, slotId) {
 
 function expectedOf(post) {
   if (post.type === "question") return {};
+  if (post.type === "teaser") return { card_names: loadCards().map((c) => c.name) };
   return post.type === "tarot"
     ? { card_name: post.draw.card_name, orientation_ja: ORIENTATION_JA[post.draw.orientation] }
     : { ranking: post.draw.ranking };
@@ -84,7 +85,7 @@ function pastQuestions() {
 }
 
 function cardLabel(post) {
-  if (post.type === "question") return "—";
+  if (post.type === "question" || post.type === "teaser") return "—";
   if (post.type === "tarot") return `${post.draw.card_name}（${ORIENTATION_JA[post.draw.orientation]}）`;
   return post.draw.ranking.map((r) => `${r.rank}.${r.sign}=${r.card_name}${r.orientation === "reversed" ? "(逆)" : ""}`).join(" / ");
 }
@@ -102,6 +103,10 @@ function cmdPlan(opts) {
     for (const slot of slotsFor(addDays(start, i))) {
       if (slot.type === "question") {
         posts.push({ ...slot, draw: null, prompt: questionPrompt(slot, pastQuestions()) });
+        continue;
+      }
+      if (slot.type === "teaser") {
+        posts.push({ ...slot, draw: null, prompt: teaserPrompt(slot) });
         continue;
       }
       const draw = slot.type === "tarot" ? drawTarot(slot, cards) : drawZodiac(slot, cards);
@@ -332,8 +337,8 @@ async function cmdPublish(opts) {
 // 週次で下書きを作ったら、この出力で定期実行の指示文を差し替える（koharu-operate Skill の A）。
 function cmdReminder(opts) {
   const type = opts.type ?? "tarot";
-  const label = { tarot: "19:00 本音タロット", zodiac: "6:30『今週、恋が動く星座』", question: "土曜21:30 恋バナの問いかけ" }[type];
-  if (!label) throw new Error("--type は tarot / zodiac / question");
+  const label = { tarot: "19:00 本音タロット", zodiac: "6:30『今週、恋が動く星座』", question: "土曜21:30 恋バナの問いかけ", teaser: "12:15 お昼の予告" }[type];
+  if (!label) throw new Error("--type は tarot / zodiac / question / teaser");
   // 本文のない土曜は通知しない
   const notFound = type === "question"
     ? "4. 見つからなければ、通知も返信もせずに終える。"

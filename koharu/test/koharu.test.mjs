@@ -162,3 +162,13 @@ test("問いかけ投稿：土曜だけ21:30の枠ができ、形のチェック
   const { questionPrompt } = await import("../lib/prompt.mjs");
   assert.ok(questionPrompt({ date: "2026-12-19", weekday: "土", time: "21:30" }, ["前の問い？"]).includes("  - 前の問い？"));
 });
+
+test("お昼の予告：月曜以外に12:15の枠ができ、カード名や焦らせる言葉を止める", async () => {
+  const { slotsFor } = await import("../lib/config.mjs");
+  assert.equal(slotsFor("2026-12-08").find((s) => s.type === "teaser")?.time, "12:15");
+  assert.equal(slotsFor("2026-12-14").some((s) => s.type === "teaser"), false);
+  const T = "返事を待つ日ってありますよね。\n\n責めなくて大丈夫。\n\n今夜19時、片想いのあの人の本音をカードで1枚引きます🃏\nよかったら、夜にまた来てくださいね🌙";
+  assert.deepEqual(checkPost(T, "teaser", { card_names: ["力", "塔"] }).errors, []);
+  assert.ok(checkPost(T.replace("責めなくて", "塔のカードが出ました。責めなくて"), "teaser", { card_names: ["塔"] }).errors.some((e) => e.includes("カード")));
+  assert.ok(checkPost(T.replace("責めなくて", "見逃さないで。責めなくて"), "teaser", { card_names: [] }).errors.some((e) => e.includes("焦らせる")));
+});

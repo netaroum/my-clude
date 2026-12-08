@@ -43,10 +43,10 @@ const THEMES = {
 };
 
 // 投稿時刻（日本時間）。変えるときは指示書3章も直す
-export const TIMES = { tarot: "19:00", zodiac: "06:30", question: "21:30" };
+export const TIMES = { tarot: "19:00", zodiac: "06:30", question: "21:30", teaser: "12:15" };
 
 // 投稿タイプの表示名
-export const TYPE_LABEL = { tarot: "あの人の本音タロット", zodiac: "恋が動く星座", question: "恋バナの問いかけ" };
+export const TYPE_LABEL = { tarot: "あの人の本音タロット", zodiac: "恋が動く星座", question: "恋バナの問いかけ", teaser: "お昼の予告" };
 
 export const WEEKDAY_JA = ["日", "月", "火", "水", "木", "金", "土"];
 
@@ -78,6 +78,10 @@ export function slotsFor(date) {
     slots.push({ date, time: TIMES.zodiac, type: "zodiac", theme: "今週、恋が動く星座（12星座）", persona: "all" });
   }
   const t = THEMES[wd];
+  if (wd !== 1) {
+    // お昼の予告（2026-12-08 決定・同日から）。夜19時の本音タロットのテーマを先に出して、夜も見に来てもらう。月曜は朝の星座があるので無し
+    slots.push({ date, time: TIMES.teaser, type: "teaser", theme: t.theme, persona: t.persona });
+  }
   slots.push({ date, time: TIMES.tarot, type: "tarot", theme: t.theme, persona: t.persona });
   if (wd === 6) {
     // 週1本の問いかけ投稿（2026-12-07 決定、12/12 から）。読者が自分の経験で答えられる問い。カードは引かない
