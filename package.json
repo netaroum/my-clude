@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "koharu": "node koharu/scripts/koharu.mjs",
+    "koharu:test": "node --test koharu/test/koharu.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.95.1",
