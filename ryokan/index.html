@@ -4,381 +4,486 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>浜名湖 湖月楼</title>
-<meta name="claude:search" content="浜名湖のほとりに建つ老舗旅館のホームページ見本。冬は雪見、春は夜桜の露天風呂を切り替えて眺められるイラストのトップ画面に、由緒、温泉、海鮮料理と鍋、お部屋、宿泊プラン、アクセス、空室お問い合わせフォームが続く。藍色の夜景と朱色を基調にした和風の旅館サイト。">
+<meta name="claude:search" content="浜名湖のほとりに建つ老舗高級旅館のホームページ見本。湖と月を望む夜の露天風呂を描いたトップ画面で、雪の舞う冬と桜の散る春を切り替えられる。由緒、露天風呂、会席と鍋、旬の暦、客室、宿泊プラン、空室お問い合わせが、墨色と生成りに明朝体で落ち着いて並ぶ和風ラグジュアリー旅館サイト。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Old+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f4eee3,#14161d);--ink:light-dark(#22201c,#ece5d8);--sub:light-dark(#5e574c,#b4ab9c);
---card:light-dark(#fffaf1,#1d2029);--line:light-dark(#d9cfbd,#30343f);
---ai:#1c2442;--ai2:#283258;--shu:#c8402a;--shu-t:light-dark(#b3361f,#ff8a6e);--washi:#f4eee3;
---s1:#0d1330;--s2:#2b3766;--s3:#56628f;--lake1:#25305a;--lake2:#0c1128;--bloom:#ffffff;--bloom2:#dfe6f2;--branch:#2a2320}
+--bg:light-dark(#f2ece1,#12100e);--ink:light-dark(#211d19,#e9e2d5);--sub:light-dark(#6a6157,#a99f90);
+--line:light-dark(#cfc4b2,#34302a);--card:light-dark(#f8f3ea,#1a1714);
+--sumi:#14110f;--kinari:#efe8dc;--shu:#a8432c;--shu-t:light-dark(#9c3b25,#e28c72);
+--s1:#070a17;--s2:#18213d;--s3:#3a4566;--m1:#2a3352;--m2:#1b2340;--mist:#8b97b8;--lake1:#26304f;--lake2:#080b18;
+--bloom:#f6f7fb;--bloom2:#c9d2e3;--cap:1;--branch:#120e0c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-.spring{--s1:#1b1636;--s2:#4b3a6c;--s3:#9a6f94;--lake1:#3b3563;--lake2:#13112a;--bloom:#f7b9cc;--bloom2:#fde3ea;--branch:#3a2522}
+.spring{--s1:#0e0a1a;--s2:#2b2245;--s3:#6c5577;--m1:#3a3050;--m2:#251e38;--mist:#b39ab0;--lake1:#342b4c;--lake2:#0b0815;--bloom:#f4c3d1;--bloom2:#e48fa9;--cap:0}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:700;line-height:1.25;margin:0}
-h2{font-size:clamp(28px,4.2vw,46px);letter-spacing:.06em}
-h3{font-size:21px;letter-spacing:.04em}
-p{margin:0 0 1em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/2 "Zen Old Mincho","Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif;overflow-x:clip;letter-spacing:.04em}
+h1,h2,h3{font-family:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:500;line-height:1.4;margin:0;letter-spacing:.12em}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:20px}
+p{margin:0 0 1.2em}
 a{color:inherit}
-img,svg{max-width:100%}
-.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+svg{max-width:100%}
+.band{padding-block:clamp(72px,11vw,160px);padding-left:max(6vw,16px,env(safe-area-inset-left,0px));padding-right:max(6vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin-inline:auto}
-.lead{font-size:17px;max-width:38em;color:var(--sub)}
-.kicker{font-family:"Shippori Mincho",serif;color:var(--shu-t);font-size:17px;margin-bottom:10px}
+.label{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;letter-spacing:.3em;color:var(--sub);display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.label::after{content:"";width:48px;height:1px;background:currentColor;opacity:.6}
+.sub{color:var(--sub)}
+.dark{background:var(--sumi);color:#e9e2d5;--sub:#a99f90;--line:#36312b;--card:#1b1815}
+.note{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;color:var(--sub);margin-top:18px}
 
-/* nav */
-header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);color:#fff;background:linear-gradient(#0b0f24cc,#0b0f2400);transition:background .3s}
-header.solid{background:#141a35f2}
-.logo{font-family:"Shippori Mincho",serif;font-weight:800;font-size:22px;letter-spacing:.12em;text-decoration:none;display:flex;align-items:center;gap:10px;flex:none}
-.logo i{display:inline-grid;place-items:center;width:34px;height:34px;border:1.5px solid #fff;border-radius:50%;font-style:normal;font-size:15px}
-nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;text-decoration:none;padding:10px 12px;font-size:15px;opacity:.9;border-radius:4px}
-nav a:hover,nav a:focus-visible{background:#ffffff1f;opacity:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:3px;border:0;background:var(--shu);color:#fff;font:700 16px/1 "Zen Kaku Gothic New",sans-serif;letter-spacing:.08em;text-decoration:none;cursor:pointer}
-.btn:hover{background:#ad3320}
-.btn.ghost{background:transparent;border:1.5px solid currentColor}
-header .btn{flex:none;min-height:42px;padding:0 16px;font-size:15px}
-@media(max-width:820px){nav{display:none}header .btn{margin-left:auto}}
-:focus-visible{outline:2px solid #ff9a7f;outline-offset:2px}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:18px max(6vw,16px);color:#f1ebe0;transition:background .4s,padding .4s}
+header.solid{background:#14110fee;padding-block:10px}
+.logo{text-decoration:none;display:flex;align-items:baseline;gap:12px;flex:none;font-family:"Shippori Mincho",serif}
+.logo b{font-weight:500;font-size:24px;letter-spacing:.3em}
+.logo small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:12px;letter-spacing:.25em;opacity:.75}
+nav{display:flex;gap:2px;margin-left:auto}
+nav a{flex:none;text-decoration:none;padding:10px 14px;font-size:15px;letter-spacing:.2em;opacity:.85}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 28px;border:1px solid currentColor;background:transparent;color:inherit;font:500 15px/1 "Shippori Mincho",serif;letter-spacing:.25em;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover{background:#f1ebe0;color:var(--sumi)}
+.btn.fill{background:var(--shu);border-color:var(--shu);color:#fff}
+.btn.fill:hover{background:#8e3622}
+header .btn{min-height:44px;padding:0 20px;flex:none}
+@media(max-width:900px){nav{display:none}header .btn{margin-left:auto}.logo small{display:none}}
+:focus-visible{outline:1px solid #e9b39f;outline-offset:3px}
 
 /* hero */
-.hero{position:relative;min-height:max(620px,100svh);color:#fff;overflow:hidden;background:var(--s1)}
-.hero svg.scene,.hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero canvas{pointer-events:none}
-.hero .copy{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(28px,7vh,72px);display:grid;gap:18px;max-width:640px}
-.hero h1{font-size:clamp(40px,7vw,76px);line-height:1.08;letter-spacing:.08em;text-shadow:0 2px 24px #0008}
-.hero .tag{font-family:"Shippori Mincho",serif;font-size:clamp(17px,2vw,21px);letter-spacing:.1em;text-shadow:0 1px 12px #000a;margin:0}
-.season{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.season span{font-size:14px;opacity:.85;margin-right:4px}
-.season button{min-height:44px;padding:0 18px;border-radius:40px;border:1.5px solid #ffffff99;background:#0b0f2466;color:#fff;font:500 16px "Zen Kaku Gothic New",sans-serif;cursor:pointer;letter-spacing:.06em}
-.season button[aria-pressed=true]{background:#fff;color:var(--ai)}
-.vert{position:absolute;right:max(5vw,16px);top:300px;writing-mode:vertical-rl;font-family:"Shippori Mincho",serif;font-size:clamp(17px,2vw,22px);letter-spacing:.35em;line-height:2.1;text-shadow:0 1px 14px #000c}
-@media(max-width:600px){.vert{display:none}}
-.steam{transform-box:fill-box;transform-origin:center;animation:rise 9s linear infinite;opacity:0}
-@keyframes rise{0%{transform:translate(0,40px) scale(.7);opacity:0}25%{opacity:.55}100%{transform:translate(30px,-170px) scale(1.6);opacity:0}}
-.glow{animation:flick 3.2s ease-in-out infinite alternate}
-@keyframes flick{to{opacity:.75}}
+.hero{position:relative;height:max(640px,100svh);color:#f4efe6;overflow:hidden;background:var(--s1)}
+.hero>svg,.hero canvas,.fx-over{position:absolute;inset:0;width:100%;height:100%}
+.hero canvas,.fx-over{pointer-events:none}
+.vig{background:radial-gradient(120% 90% at 55% 45%,#0000 45%,#000a 100%),linear-gradient(#0008,#0000 22%,#0000 62%,#000c)}
+.grain{opacity:.09;mix-blend-mode:overlay;background-size:180px}
+.hero .copy{position:absolute;left:max(6vw,16px);bottom:clamp(36px,8vh,84px);display:grid;gap:20px}
+.hero .name{font-family:"Shippori Mincho",serif;font-size:clamp(15px,1.6vw,17px);letter-spacing:.35em;margin:0;opacity:.9}
+.hero h1{font-size:clamp(44px,6.5vw,84px);letter-spacing:.32em;font-weight:400;line-height:1.1}
+.season{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-family:"Zen Kaku Gothic New",sans-serif}
+.season span{font-size:13px;letter-spacing:.25em;opacity:.7;margin-right:10px}
+.season button{min-height:44px;padding:0 6px;margin-right:14px;border:0;border-bottom:1px solid #fff0;background:none;color:#f4efe6;opacity:.6;font:400 16px "Shippori Mincho",serif;letter-spacing:.2em;cursor:pointer}
+.season button[aria-pressed=true]{opacity:1;border-bottom-color:#f4efe6}
+.vert{position:absolute;left:calc(max(6vw,16px) + 40px);top:130px;white-space:nowrap;writing-mode:vertical-rl;font-family:"Shippori Mincho",serif;font-weight:400;font-size:clamp(18px,2vw,24px);letter-spacing:.3em;line-height:2.2;margin:0;text-shadow:0 0 30px #0009}
+.vert span{display:block;font-size:.55em;letter-spacing:.4em;opacity:.8;margin-right:1.2em;padding-top:3em}
+@media(max-width:640px){.vert{top:110px;font-size:19px}.vert span{display:none}}
+.steam{transform-box:fill-box;transform-origin:center;animation:rise 12s linear infinite;opacity:0}
+@keyframes rise{0%{transform:translate(0,30px) scale(.6);opacity:0}30%{opacity:.5}100%{transform:translate(50px,-260px) scale(1.8);opacity:0}}
+.glow{animation:flick 4s ease-in-out infinite alternate}
+@keyframes flick{to{opacity:.82}}
 
-/* history */
-.yuisho{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.years{display:grid;gap:0;border-left:2px solid var(--shu);padding-left:22px}
-.years div{position:relative;padding-block:12px}
-.years div::before{content:"";position:absolute;left:-29px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--shu)}
-.years b{font-family:"Shippori Mincho",serif;font-size:19px;display:block}
-.years small{color:var(--sub);font-size:15px}
-.big{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(64px,11vw,140px);line-height:1;color:var(--shu-t)}
-.big small{font-size:.28em;color:var(--ink);margin-left:6px}
-@media(max-width:760px){.yuisho{grid-template-columns:minmax(0,1fr)}}
+/* intro */
+.intro{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.8fr);gap:clamp(32px,6vw,96px);align-items:start}
+.intro h2{writing-mode:vertical-rl;font-size:clamp(30px,3.6vw,44px);line-height:1.9;letter-spacing:.3em;height:11.5em}
+.intro .text p{font-size:17px}
+.num{font-family:"Shippori Mincho",serif;font-weight:400;font-size:clamp(84px,11vw,150px);line-height:1;letter-spacing:0}
+.num small{font-size:16px;letter-spacing:.3em;margin-left:10px;color:var(--sub)}
+.years{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.years li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.years b{font-weight:500;color:var(--shu-t)}
+@media(max-width:900px){.intro{grid-template-columns:auto minmax(0,1fr)}.intro .hist{grid-column:1/-1}}
+@media(max-width:560px){.intro{grid-template-columns:minmax(0,1fr)}.intro h2{writing-mode:horizontal-tb;height:auto;line-height:1.5}}
+
+/* images */
+.pic{position:relative;display:block;width:100%;overflow:hidden;background:#0b0d16}
+.pic svg{display:block;width:100%;height:100%}
+.pic .cap{position:absolute;left:18px;bottom:12px;font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;letter-spacing:.2em;color:#f1ebe0cc}
+.pano{aspect-ratio:21/9;margin-block:48px 0}
+@media(max-width:640px){.pano{aspect-ratio:4/3}}
 
 /* onsen */
-.onsen{background:var(--ai);color:var(--washi)}
-.onsen .lead{color:#c9c6d6}
-.onsen .kicker{color:#ff9a7f}
-.baths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;margin-top:40px}
-.bath{background:var(--ai2);border-radius:4px;overflow:hidden}
-.bath svg{display:block;width:100%;height:auto;aspect-ratio:16/9}
-.bath .t{padding:22px 24px 26px}
-.bath p{color:#d6d3e2;margin:8px 0 14px}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.facts li{font-size:14px;padding:4px 12px;border:1px solid #ffffff40;border-radius:30px}
-.spring-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin-top:48px;border-top:1px solid #ffffff30}
-.spring-wrap div{padding:20px 4px 0}
-.spring-wrap b{display:block;font-family:"Shippori Mincho",serif;font-size:26px;color:#fff}
-.spring-wrap span{font-size:15px;color:#c9c6d6}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,5vw,72px);margin-top:clamp(48px,7vw,96px)}
+.two .pic{aspect-ratio:4/3}
+.two h3{margin:26px 0 12px;font-size:22px}
+.spec{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:"Zen Kaku Gothic New",sans-serif;font-size:14px;color:var(--sub);letter-spacing:.12em;border-top:1px solid var(--line);padding-top:14px}
+.quality{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:clamp(48px,7vw,88px);border-top:1px solid var(--line)}
+.quality div{padding:24px 0 0}
+.quality b{display:block;font-family:"Shippori Mincho",serif;font-weight:500;font-size:24px;letter-spacing:.15em}
+.quality span{font-size:14px;color:var(--sub)}
 
-/* food */
-.food-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
-.food-top svg{width:100%;height:auto;display:block;border-radius:4px}
-@media(max-width:760px){.food-top{grid-template-columns:minmax(0,1fr)}}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;margin-top:44px;background:var(--line);border:1px solid var(--line)}
-.menu div{background:var(--card);padding:24px 22px}
-.menu .m{font-family:"Shippori Mincho",serif;color:var(--shu-t);font-size:15px}
-.menu p{color:var(--sub);font-size:15px;margin:8px 0 0}
-.nabe{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
-.nabe article{border-top:3px solid var(--shu);padding-top:18px}
-.nabe .when{font-size:14px;color:var(--sub)}
+/* cuisine */
+.cuisine{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.cuisine .pic{aspect-ratio:4/3}
+@media(max-width:860px){.cuisine{grid-template-columns:minmax(0,1fr)}}
+.kondate{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));column-gap:clamp(32px,6vw,96px);margin-top:clamp(56px,8vw,104px)}
+.kondate div{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.kondate .k{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;letter-spacing:.2em;color:var(--shu-t);padding-top:5px}
+.kondate h3{font-size:18px}
+.kondate p{grid-column:2;margin:0;font-size:15px;color:var(--sub)}
+.nabe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(56px,7vw,88px)}
+.nabe article{border-top:1px solid var(--ink);padding-top:22px}
+.nabe .when{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;letter-spacing:.2em;color:var(--sub)}
+.nabe h3{margin:6px 0 10px;font-size:21px}
+.nabe p{font-size:15px;color:var(--sub)}
 
-/* seasons strip */
-.shiki{background:var(--shu);color:#fff}
-.shiki h2{color:#fff}
-.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:32px;font-size:14px}
-.months span{text-align:center;padding:6px 0;border-left:1px solid #ffffff55}
-.months span:first-child{border:0}
-.rows{display:grid;gap:10px;margin-top:10px}
-.row{position:relative;height:40px;background:#ffffff1a;border-radius:3px}
-.row i{position:absolute;top:0;bottom:0;background:#fff;border-radius:3px;display:flex;align-items:center;padding-left:12px;color:var(--shu);font-style:normal;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden}
-@media(max-width:600px){.months{font-size:11px}.row i{font-size:13px;padding-left:6px}}
+/* calendar */
+.cal{margin-top:44px;overflow-x:auto}
+.cal-in{min-width:560px}
+.months{display:grid;grid-template-columns:8em repeat(12,minmax(0,1fr));font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;color:var(--sub);border-bottom:1px solid var(--line)}
+.months span{padding:8px 0;text-align:center}
+.crow{display:grid;grid-template-columns:8em minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line);min-height:46px}
+.crow b{font-weight:500;font-size:15px}
+.track{position:relative;height:100%;min-height:46px;background:repeating-linear-gradient(90deg,#0000 0 calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px) calc(100%/12))}
+.track i{position:absolute;top:50%;height:6px;margin-top:-3px;background:var(--shu-t);border-radius:3px}
+.track i.k{background:var(--sub)}
 
 /* rooms */
-.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:40px}
-.room{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
-.room svg{display:block;width:100%;height:auto;aspect-ratio:3/2}
-.room .t{padding:20px 22px 24px}
-.room p{color:var(--sub);font-size:15px;margin:8px 0 0}
+.room-hero{aspect-ratio:16/8;margin-top:48px}
+@media(max-width:640px){.room-hero{aspect-ratio:4/3}}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(24px,4vw,56px);margin-top:44px}
+.types article{border-top:1px solid var(--line);padding-top:22px}
+.types h3{font-size:21px;margin-bottom:10px}
+.types p{font-size:15px;color:var(--sub);margin:0}
+.types .sz{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;letter-spacing:.15em;color:var(--shu-t);display:block;margin-top:12px}
 
 /* plans */
-.plans{display:grid;gap:14px;margin-top:36px}
-.plan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:4px}
-.plan p{margin:4px 0 0;color:var(--sub);font-size:15px}
-.price{font-family:"Shippori Mincho",serif;font-size:clamp(24px,3vw,32px);font-weight:800;color:var(--shu-t);white-space:nowrap;text-align:right}
-.price small{font-size:14px;color:var(--sub);font-weight:500;display:block}
-.note{font-size:13px;color:var(--sub);margin-top:14px}
-@media(max-width:560px){.plan{grid-template-columns:minmax(0,1fr)}.price{text-align:left}}
+.plans{margin-top:36px;border-top:1px solid var(--ink)}
+.plan{display:grid;grid-template-columns:9em minmax(0,1fr) auto;gap:8px 32px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line)}
+.plan .when{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;letter-spacing:.15em;color:var(--sub)}
+.plan h3{font-size:21px}
+.plan p{margin:6px 0 0;font-size:15px;color:var(--sub)}
+.price{font-family:"Shippori Mincho",serif;font-size:clamp(22px,2.6vw,28px);white-space:nowrap;text-align:right;letter-spacing:.06em}
+.price small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:12px;color:var(--sub);display:block;letter-spacing:.15em}
+@media(max-width:720px){.plan{grid-template-columns:minmax(0,1fr)}.price{text-align:left}}
 
 /* reserve */
-.reserve{background:var(--ai);color:var(--washi)}
-.reserve .kicker{color:#ff9a7f}
-.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
-@media(max-width:820px){.rgrid{grid-template-columns:minmax(0,1fr)}}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-label{display:grid;gap:6px;font-size:15px;color:#d6d3e2}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,7vw,112px)}
+@media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
+label{display:grid;gap:6px;font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;letter-spacing:.2em;color:var(--sub)}
 label.full{grid-column:1/-1}
-input,select,textarea{font:16px "Zen Kaku Gothic New",sans-serif;min-height:46px;padding:10px 12px;border-radius:3px;border:1px solid #ffffff40;background:#0f1530;color:#fff;width:100%}
-textarea{min-height:90px;resize:vertical}
-form .btn{grid-column:1/-1}
+input,select,textarea{font:16px "Zen Old Mincho",serif;min-height:48px;padding:10px 2px;border:0;border-bottom:1px solid #6d655a;background:transparent;color:#f1ebe0;width:100%;border-radius:0;letter-spacing:.05em}
+select option{color:#111}
+input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:#f1ebe0}
+textarea{min-height:80px;resize:vertical}
+form .btn{grid-column:1/-1;margin-top:10px}
 @media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
-#done{grid-column:1/-1;background:#ffffff14;border-left:3px solid #ff9a7f;padding:14px 16px;font-size:15px;display:none}
-.access dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:24px 0 0}
-.access dt{color:#ff9a7f;font-family:"Shippori Mincho",serif}
-.access dd{margin:0}
-.tel{font-family:"Shippori Mincho",serif;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:.04em;color:#fff;text-decoration:none}
+#done{grid-column:1/-1;border-left:1px solid #e9b39f;padding:6px 0 6px 18px;font-size:15px;display:none}
+.tel{display:block;font-family:"Shippori Mincho",serif;font-size:clamp(30px,4vw,42px);letter-spacing:.1em;text-decoration:none;margin:4px 0 6px}
+.acc{display:grid;grid-template-columns:7em minmax(0,1fr);margin:36px 0 0;border-top:1px solid var(--line)}
+.acc dt,.acc dd{padding:14px 0;border-bottom:1px solid var(--line);margin:0;font-size:15px}
+.acc dt{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;letter-spacing:.2em;color:var(--sub);padding-top:17px}
 
-footer{background:#0c1024;color:#a9a6b8;font-size:14px;padding:36px max(5vw,16px)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
-footer .logo{color:#fff}
+footer{background:#0c0a09;color:#8f877b;font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;letter-spacing:.12em;padding:44px max(6vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer .logo{color:#e9e2d5}
 
-@media(prefers-reduced-motion:reduce){.steam,.glow{animation:none}.steam{opacity:.35}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.steam,.glow{animation:none}.steam{opacity:.3}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <header id="hd">
-  <a class="logo" href="#top"><i>湖</i>湖月楼</a>
+  <a class="logo" href="#top"><b>湖月楼</b><small>浜名湖畔　湯宿</small></a>
   <nav aria-label="メニュー">
-    <a href="#yuisho">由緒</a><a href="#onsen">露天風呂</a><a href="#food">お料理</a><a href="#rooms">お部屋</a><a href="#plans">宿泊プラン</a><a href="#reserve">アクセス</a>
+    <a href="#yuisho">由緒</a><a href="#onsen">湯</a><a href="#food">食</a><a href="#rooms">客室</a><a href="#plans">プラン</a><a href="#reserve">交通</a>
   </nav>
   <a class="btn" href="#reserve">ご予約</a>
 </header>
 
 <section class="hero" id="top">
-  <svg class="scene" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-label="浜名湖を望む夜の露天風呂。湖には朱塗りの鳥居、湯けむりが立ちのぼる">
+  <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-label="縁側から望む夜の浜名湖と、湖へひらく檜の露天風呂">
     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset=".6" style="stop-color:var(--s2)"/><stop offset="1" style="stop-color:var(--s3)"/></linearGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset=".55" style="stop-color:var(--s2)"/><stop offset="1" style="stop-color:var(--s3)"/></linearGradient>
       <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lake1)"/><stop offset="1" style="stop-color:var(--lake2)"/></linearGradient>
-      <radialGradient id="moonG"><stop offset=".55" stop-color="#fff8e6"/><stop offset=".62" stop-color="#fff8e6" stop-opacity=".35"/><stop offset="1" stop-color="#fff8e6" stop-opacity="0"/></radialGradient>
-      <radialGradient id="lamp"><stop offset="0" stop-color="#ffd59a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
-      <radialGradient id="st"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d6a8f"/><stop offset="1" stop-color="#1b2848"/></linearGradient>
-      <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4c58"/><stop offset="1" stop-color="#1c1d25"/></linearGradient>
+      <linearGradient id="mistG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--mist)" stop-opacity="0"/><stop offset=".6" style="stop-color:var(--mist)" stop-opacity=".45"/><stop offset="1" style="stop-color:var(--mist)" stop-opacity="0"/></linearGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#fff6e0" stop-opacity=".55"/><stop offset=".25" stop-color="#e8e6f0" stop-opacity=".18"/><stop offset="1" stop-color="#e8e6f0" stop-opacity="0"/></radialGradient>
+      <radialGradient id="moonS" cx=".42" cy=".4"><stop offset="0" stop-color="#fffdf5"/><stop offset=".8" stop-color="#f3ead2"/><stop offset="1" stop-color="#e2d5b4"/></radialGradient>
+      <radialGradient id="cloud"><stop offset="0" stop-color="#c9cde0" stop-opacity=".22"/><stop offset="1" stop-color="#c9cde0" stop-opacity="0"/></radialGradient>
+      <radialGradient id="lamp"><stop offset="0" stop-color="#ffd8a0" stop-opacity=".75"/><stop offset=".35" stop-color="#ffb870" stop-opacity=".22"/><stop offset="1" stop-color="#ff9b4a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="st"><stop offset="0" stop-color="#eef1f8" stop-opacity=".55"/><stop offset=".6" stop-color="#eef1f8" stop-opacity=".15"/><stop offset="1" stop-color="#eef1f8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s3)"/><stop offset=".35" style="stop-color:var(--m1)"/><stop offset="1" stop-color="#0a0d18"/></linearGradient>
+      <linearGradient id="hinoki" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7a072"/><stop offset=".25" stop-color="#9b7348"/><stop offset="1" stop-color="#3c2a1a"/></linearGradient>
+      <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2b20"/><stop offset="1" stop-color="#120d0a"/></linearGradient>
+      <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0807"/><stop offset="1" stop-color="#241a14"/></linearGradient>
+      <linearGradient id="post" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b0807"/><stop offset=".8" stop-color="#2a1f18"/><stop offset="1" stop-color="#4a3627"/></linearGradient>
+      <radialGradient id="stone" cx=".35" cy=".3"><stop offset="0" stop-color="#6d6a70"/><stop offset="1" stop-color="#17161b"/></radialGradient>
+      <linearGradient id="glit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4da" stop-opacity=".9"/><stop offset="1" stop-color="#fff4da" stop-opacity=".1"/></linearGradient>
+      <radialGradient id="bl"><stop offset="0" style="stop-color:var(--bloom)"/><stop offset=".7" style="stop-color:var(--bloom)"/><stop offset="1" style="stop-color:var(--bloom2)"/></radialGradient>
     </defs>
-    <rect width="1200" height="760" fill="url(#sky)"/>
-    <circle cx="880" cy="150" r="95" fill="url(#moonG)"/>
-    <!-- far mountains -->
-    <path d="M0 400 C120 350 220 330 330 360 C430 300 520 290 640 340 C760 310 860 280 980 330 C1080 310 1150 330 1200 345 V430 H0Z" fill="var(--s3)" opacity=".55"/>
-    <path d="M0 420 C160 385 300 395 420 410 C560 380 700 392 820 412 C960 395 1080 400 1200 410 V440 H0Z" fill="var(--s2)" opacity=".8"/>
-    <!-- far shore lights -->
-    <g fill="#ffd9a0" opacity=".8"><circle cx="120" cy="418" r="1.6"/><circle cx="160" cy="420" r="1.3"/><circle cx="240" cy="416" r="1.5"/><circle cx="430" cy="412" r="1.4"/><circle cx="470" cy="414" r="1.6"/><circle cx="610" cy="416" r="1.3"/><circle cx="1010" cy="410" r="1.5"/><circle cx="1060" cy="412" r="1.3"/><circle cx="1130" cy="413" r="1.6"/></g>
-    <!-- lake -->
-    <rect y="425" width="1200" height="335" fill="url(#lake)"/>
-    <g fill="#fff8e6" opacity=".55"><rect x="845" y="440" width="70" height="3" rx="1.5"/><rect x="830" y="456" width="100" height="3" rx="1.5"/><rect x="852" y="474" width="58" height="3" rx="1.5"/><rect x="838" y="494" width="86" height="2.5" rx="1.2"/><rect x="858" y="516" width="44" height="2.5" rx="1.2"/></g>
-    <!-- torii in the lake -->
-    <g transform="translate(600 360)">
-      <rect x="-2" y="64" width="72" height="8" fill="#000" opacity=".25" rx="4"/>
-      <path d="M-14 6 Q34 -2 82 6 L84 13 Q34 6 -16 13Z" fill="#d0452c"/>
-      <rect x="-6" y="20" width="80" height="6" fill="#d0452c"/>
-      <rect x="6" y="12" width="7" height="58" fill="#d0452c"/><rect x="55" y="12" width="7" height="58" fill="#d0452c"/>
-      <rect x="6" y="12" width="2.5" height="58" fill="#f07a5a"/><rect x="55" y="12" width="2.5" height="58" fill="#f07a5a"/>
-      <g opacity=".35" transform="translate(0 142) scale(1 -1)"><rect x="6" y="12" width="7" height="58" fill="#d0452c"/><rect x="55" y="12" width="7" height="58" fill="#d0452c"/><rect x="-6" y="20" width="80" height="6" fill="#d0452c"/></g>
-    </g>
-    <!-- roof eave -->
-    <path d="M-20 0 H520 L470 40 Q300 70 -20 96Z" fill="#17120f"/>
-    <path d="M-20 96 Q300 70 470 40 L478 50 Q300 82 -20 110Z" fill="#3a2b22"/>
-    <g fill="#0e0b09"><rect x="60" y="88" width="10" height="320"/><rect x="0" y="400" width="200" height="12"/></g>
-    <!-- deck -->
-    <path d="M0 560 Q300 540 600 545 Q900 540 1200 560 V760 H0Z" fill="#2a211c"/>
-    <path d="M0 560 Q300 540 600 545 Q900 540 1200 560 V572 Q900 552 600 557 Q300 552 0 572Z" fill="#6b5442"/>
-    <!-- bath water & rocks -->
-    <ellipse cx="600" cy="660" rx="470" ry="88" fill="url(#water)"/>
-    <ellipse cx="560" cy="640" rx="240" ry="18" fill="#9fb6d6" opacity=".25"/>
-    <g fill="url(#rock)">
-      <path d="M110 640 Q120 590 190 596 Q240 600 238 642 Q200 676 130 672Z"/>
-      <path d="M220 610 Q260 575 330 588 Q360 610 340 628 Q280 640 230 632Z"/>
-      <path d="M860 600 Q900 570 960 584 Q1000 600 990 630 Q930 642 870 630Z"/>
-      <path d="M970 640 Q1000 590 1070 600 Q1110 630 1090 668 Q1030 690 985 676Z"/>
-      <path d="M40 720 Q80 670 170 690 Q220 720 190 760 H30Z"/>
-      <path d="M1020 760 Q1020 700 1110 692 Q1190 700 1200 740 V760Z"/>
-    </g>
-    <g fill="#8a8c98" opacity=".5"><path d="M135 604 Q170 594 210 602 Q180 610 140 612Z"/><path d="M880 590 Q920 578 960 588 Q920 596 885 598Z"/><path d="M990 606 Q1030 596 1066 604 Q1030 614 995 616Z"/></g>
-    <!-- stone lantern -->
-    <g transform="translate(250 420)">
-      <ellipse cx="40" cy="180" rx="60" ry="12" fill="#000" opacity=".3"/>
-      <rect x="28" y="110" width="24" height="70" fill="#5d5e68"/><rect x="28" y="110" width="7" height="70" fill="#7b7d88"/>
-      <rect x="10" y="96" width="60" height="16" fill="#6a6b76"/>
-      <rect x="16" y="54" width="48" height="42" fill="#55565f"/>
-      <rect x="26" y="62" width="28" height="26" fill="#ffcf85" class="glow"/>
-      <path d="M-4 56 Q40 26 84 56 Z" fill="#6a6b76"/><circle cx="40" cy="28" r="7" fill="#6a6b76"/>
-      <circle cx="40" cy="75" r="80" fill="url(#lamp)" class="glow"/>
-    </g>
-    <!-- steam -->
-    <g>
-      <ellipse class="steam" cx="420" cy="620" rx="90" ry="45" fill="url(#st)" style="animation-delay:0s"/>
-      <ellipse class="steam" cx="620" cy="630" rx="110" ry="50" fill="url(#st)" style="animation-delay:-3s"/>
-      <ellipse class="steam" cx="800" cy="620" rx="90" ry="45" fill="url(#st)" style="animation-delay:-6s"/>
-      <ellipse class="steam" cx="530" cy="640" rx="80" ry="40" fill="url(#st)" style="animation-delay:-4.5s"/>
-      <ellipse class="steam" cx="720" cy="645" rx="80" ry="40" fill="url(#st)" style="animation-delay:-1.5s"/>
-    </g>
-    <!-- branch: snow-laden in winter, cherry in spring -->
-    <g transform="translate(1200 0)">
-      <path d="M0 40 Q-140 70 -240 150 Q-300 200 -360 210" stroke="var(--branch)" stroke-width="14" fill="none" stroke-linecap="round"/>
-      <path d="M-150 90 Q-200 60 -260 60" stroke="var(--branch)" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <path d="M-250 145 Q-260 210 -300 260" stroke="var(--branch)" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <path d="M-80 60 Q-90 120 -140 160" stroke="var(--branch)" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <g id="blooms"></g>
+    <g id="scene">
+      <rect width="1600" height="1000" fill="url(#sky)"/>
+      <g id="stars" fill="#fff"></g>
+      <ellipse cx="900" cy="250" rx="420" ry="70" fill="url(#cloud)"/>
+      <ellipse cx="1320" cy="330" rx="360" ry="50" fill="url(#cloud)"/>
+      <circle cx="1130" cy="200" r="260" fill="url(#halo)"/>
+      <circle cx="1130" cy="200" r="44" fill="url(#moonS)"/>
+      <g fill="#c9bd9e" opacity=".25"><circle cx="1118" cy="190" r="9"/><circle cx="1142" cy="214" r="6"/><circle cx="1128" cy="222" r="4"/></g>
+      <path d="M0 470 C110 440 190 400 300 420 C380 360 470 350 560 400 C650 380 720 330 830 360 C930 330 1010 370 1090 395 C1190 360 1300 370 1390 405 C1480 390 1550 410 1600 420 V560 H0Z" style="fill:var(--m1)" opacity=".55"/>
+      <rect y="420" width="1600" height="140" fill="url(#mistG)"/>
+      <path d="M0 520 C150 495 300 485 470 505 C620 490 760 480 920 500 C1080 488 1260 492 1400 508 C1490 500 1560 505 1600 510 V565 H0Z" style="fill:var(--m2)"/>
+      <rect y="500" width="1600" height="80" fill="url(#mistG)" opacity=".7"/>
+      <g id="shore" fill="#ffd9a0"></g>
+      <rect y="562" width="1600" height="438" fill="url(#lake)"/>
+      <g id="glitter"></g>
+      <g id="refl" fill="#ffd9a0" opacity=".35"></g>
+      <g transform="translate(700 515) scale(.62)">
+        <path d="M-18 6 Q40 -4 98 6 L100 14 Q40 6 -20 14Z" fill="#b8432c"/>
+        <rect x="-6" y="22" width="92" height="7" fill="#b8432c"/>
+        <rect x="8" y="12" width="9" height="70" fill="#9f3824"/><rect x="63" y="12" width="9" height="70" fill="#9f3824"/>
+        <rect x="8" y="12" width="3" height="70" fill="#d8694c"/><rect x="63" y="12" width="3" height="70" fill="#d8694c"/>
+        <g opacity=".22" transform="translate(0 166) scale(1 -1)"><rect x="8" y="12" width="9" height="70" fill="#b8432c"/><rect x="63" y="12" width="9" height="70" fill="#b8432c"/><rect x="-6" y="22" width="92" height="7" fill="#b8432c"/></g>
+      </g>
+      <!-- bath -->
+      <rect x="0" y="770" width="1600" height="230" fill="url(#water)"/>
+      <rect x="0" y="770" width="1600" height="3" fill="#fff" opacity=".18"/>
+      <rect x="1100" y="776" width="60" height="2" fill="#fff3d6" opacity=".5"/><rect x="1112" y="790" width="36" height="2" fill="#fff3d6" opacity=".35"/><rect x="1106" y="806" width="48" height="1.5" fill="#fff3d6" opacity=".25"/>
+      <g id="ripples" fill="none" stroke="#dfe6f4" stroke-opacity=".12" stroke-width="1.2"></g>
+      <path d="M0 905 H1600 V940 H0Z" fill="url(#hinoki)"/>
+      <rect x="0" y="905" width="1600" height="2" fill="#e8c999" opacity=".6"/>
+      <g id="grain" stroke="#5a3e26" stroke-opacity=".5" stroke-width="1"></g>
+      <rect y="940" width="1600" height="60" fill="url(#deck)"/>
+      <g fill="url(#stone)">
+        <path d="M1340 905 Q1350 830 1420 815 Q1500 805 1560 840 Q1600 860 1600 905Z"/>
+        <path d="M1230 905 Q1250 860 1300 855 Q1350 860 1360 905Z"/>
+      </g>
+      <g fill="#f4f6fb" style="opacity:var(--cap)">
+        <path d="M1385 826 Q1440 806 1510 812 Q1560 822 1590 846 Q1520 830 1460 832 Q1410 834 1385 826Z"/>
+        <path d="M1258 866 Q1290 852 1330 858 Q1345 864 1350 872 Q1300 864 1258 866Z"/>
+      </g>
+      <g id="floaters" fill="#f4c3d1" style="opacity:calc(1 - var(--cap))"></g>
+      <!-- steam -->
+      <g>
+        <ellipse class="steam" cx="420" cy="800" rx="160" ry="60" fill="url(#st)"/>
+        <ellipse class="steam" cx="700" cy="810" rx="190" ry="70" fill="url(#st)" style="animation-delay:-4s"/>
+        <ellipse class="steam" cx="980" cy="800" rx="160" ry="60" fill="url(#st)" style="animation-delay:-8s"/>
+        <ellipse class="steam" cx="1220" cy="815" rx="150" ry="55" fill="url(#st)" style="animation-delay:-2s"/>
+        <ellipse class="steam" cx="560" cy="820" rx="140" ry="50" fill="url(#st)" style="animation-delay:-6s"/>
+        <ellipse class="steam" cx="850" cy="825" rx="140" ry="50" fill="url(#st)" style="animation-delay:-10s"/>
+      </g>
+      <!-- lantern -->
+      <g transform="translate(860 690)">
+        <ellipse cx="60" cy="240" rx="110" ry="16" fill="#000" opacity=".45"/>
+        <path d="M40 150 H80 L84 240 H36Z" fill="#3a383f"/><path d="M40 150 H52 L50 240 H36Z" fill="#57555d"/>
+        <rect x="14" y="134" width="92" height="18" fill="#47454d"/><rect x="14" y="134" width="92" height="4" fill="#6b6870"/>
+        <rect x="24" y="76" width="72" height="58" fill="#2e2c33"/>
+        <rect x="38" y="86" width="44" height="38" fill="#ffcf8a" class="glow"/>
+        <rect x="58" y="86" width="3" height="38" fill="#2e2c33"/>
+        <path d="M-8 80 Q60 34 128 80 L118 84 Q60 50 2 84Z" fill="#4a474f"/><path d="M-8 80 Q60 34 128 80" fill="none" stroke="#f4f6fb" stroke-width="6" stroke-linecap="round" style="opacity:var(--cap)"/>
+        <circle cx="60" cy="40" r="10" fill="#4a474f"/>
+        <circle cx="60" cy="105" r="230" fill="url(#lamp)" class="glow"/>
+      </g>
+      <!-- architecture frame -->
+      <path d="M0 0 H1600 V92 Q1200 112 800 116 Q400 112 0 100Z" fill="url(#beam)"/>
+      <g id="rafters" fill="#2c2119"></g>
+      <path d="M0 100 Q400 112 800 116 Q1200 112 1600 92 V104 Q1200 124 800 128 Q400 124 0 112Z" fill="#4a3628"/>
+      <rect x="0" y="0" width="74" height="1000" fill="url(#post)"/>
+      <rect x="74" y="0" width="2" height="1000" fill="#6a4e38" opacity=".6"/>
+      <!-- branch -->
+      <g transform="translate(1600 110)">
+        <path d="M0 10 Q-120 30 -230 110 Q-310 170 -400 190" stroke="var(--branch)" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <path d="M-130 40 Q-190 20 -270 30" stroke="var(--branch)" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M-240 118 Q-260 190 -310 250" stroke="var(--branch)" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M-60 22 Q-80 90 -140 140" stroke="var(--branch)" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M-330 178 Q-380 150 -430 150" stroke="var(--branch)" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g id="blooms"></g>
+      </g>
     </g>
   </svg>
   <canvas id="fx"></canvas>
-  <div class="vert">湖の月、湯のけむり</div>
+  <div class="fx-over vig"></div>
+  <div class="fx-over grain" id="grainOver"></div>
+  <p class="vert">湖の月を、湯にうつす<span>創業百五十余年</span></p>
   <div class="copy">
-    <p class="tag">浜名湖のほとり　創業百五十余年の湯宿</p>
+    <p class="name">浜名湖畔の湯宿</p>
     <h1>湖月楼</h1>
-    <div class="season" role="group" aria-label="季節の露天風呂">
-      <span>露天風呂の季節</span>
-      <button type="button" id="s-winter" aria-pressed="true">冬・雪見の湯</button>
-      <button type="button" id="s-spring" aria-pressed="false">春・夜桜の湯</button>
+    <div class="season" role="group" aria-label="露天風呂の季節">
+      <span>季節の湯</span>
+      <button type="button" id="s-winter" aria-pressed="true">冬　雪見</button>
+      <button type="button" id="s-spring" aria-pressed="false">春　夜桜</button>
     </div>
   </div>
 </section>
 
 <section class="band" id="yuisho">
-  <div class="wrap yuisho">
-    <div>
-      <p class="kicker">由緒</p>
-      <h2>百五十年、同じ湖を眺めて</h2>
-      <p class="lead" style="margin-top:20px">渡し舟の船宿として湖畔に暖簾を掲げたのが始まりです。明治・大正・昭和の改築を重ねながらも、太い梁と格子戸、湖へ向かって開く縁側はそのまま。新しい宿には出せない木の色と静けさを、今も大切に守っています。</p>
-      <p class="lead">夕暮れには湖面が朱に染まり、夜は月と対岸の灯りが水に揺れる。ここでしか過ごせない時間を、どうぞゆっくりと。</p>
+  <div class="wrap intro">
+    <h2>百五十年、同じ湖を眺めて</h2>
+    <div class="text">
+      <p class="label">由緒</p>
+      <p>渡し舟の船宿として湖畔に暖簾を掲げたのが始まりです。明治・大正・昭和と手を入れながらも、黒く艶を帯びた梁と格子戸、湖へひらく縁側はそのままに残しました。</p>
+      <p>新しい宿には出せない木の色と、ここにしかない静けさ。夕暮れには湖面が茜に染まり、夜は月と対岸の灯りが水に揺れます。</p>
+      <p class="sub">客室は全十二室。ひと組ずつ、ゆっくりとおもてなしいたします。</p>
     </div>
-    <div>
-      <div class="big">150<small>余年</small></div>
-      <div class="years" style="margin-top:24px">
-        <div><b>明治のはじめ</b><small>湖畔の船宿として創業</small></div>
-        <div><b>大正</b><small>木造二階建ての本館を建築、今も客室として使用</small></div>
-        <div><b>昭和</b><small>湖を望む岩造りの露天風呂を開く</small></div>
-        <div><b>現在</b><small>当主が代々の味と建物を受け継ぐ</small></div>
-      </div>
+    <div class="hist">
+      <div class="num">150<small>余年</small></div>
+      <ul class="years">
+        <li><b>明治のはじめ</b><span>湖畔の船宿として創業</span></li>
+        <li><b>大正</b><span>木造二階建ての本館を建築。今も客室に</span></li>
+        <li><b>昭和</b><span>湖へひらく露天風呂を設ける</span></li>
+        <li><b>現在</b><span>当主が代々の建物と味を受け継ぐ</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="band onsen" id="onsen">
+<section class="band dark" id="onsen">
   <div class="wrap">
-    <p class="kicker">露天風呂</p>
+    <p class="label">湯</p>
     <h2>雪の舞う夜も、桜の散る夜も</h2>
-    <p class="lead" style="margin-top:18px">湖に面した岩風呂は、湯船の縁がそのまま湖の景色へとつながります。冬は肩に雪を受けながら熱めの湯に、春は湯面に浮かぶ花びらを眺めながら。季節ごとに表情を変える湯けむりの景色は、当館ならではのものです。</p>
-    <div class="baths">
-      <div class="bath">
-        <svg viewBox="0 0 320 180" aria-label="雪の積もる岩風呂"><rect width="320" height="180" fill="#1a2348"/><path d="M0 92 Q80 70 160 84 Q240 70 320 88 V180 H0Z" fill="#2e3a66"/><ellipse cx="160" cy="138" rx="130" ry="28" fill="#4d6a8f"/><path d="M20 140 Q30 110 70 116 Q86 132 70 150 Q40 158 22 152Z M250 118 Q280 104 304 118 Q310 140 290 150 Q262 152 250 140Z" fill="#2b2d38"/><path d="M26 128 Q40 112 68 118 Q50 124 30 132Z M254 116 Q280 106 300 118 Q280 120 258 124Z" fill="#fff"/><g fill="#fff"><circle cx="40" cy="30" r="2"/><circle cx="90" cy="54" r="1.6"/><circle cx="130" cy="20" r="2.2"/><circle cx="190" cy="44" r="1.8"/><circle cx="240" cy="26" r="2"/><circle cx="280" cy="60" r="1.6"/><circle cx="60" cy="80" r="1.4"/><circle cx="220" cy="90" r="1.6"/><circle cx="160" cy="70" r="2"/></g><ellipse cx="150" cy="120" rx="60" ry="22" fill="#fff" opacity=".18"/></svg>
-        <div class="t"><h3>湖畔の岩風呂「月見」</h3><p>湖へせり出した大きな岩風呂。雪の夜は灯籠の灯りが白い湯けむりを照らします。</p><ul class="facts"><li>男女入替制</li><li>15:00〜翌10:00</li><li>湖一望</li></ul></div>
+    <p class="sub" style="margin-top:20px;max-width:36em">湯船の縁がそのまま湖へとつながる露天風呂。冬は肩に雪を受けながら、春は湯面に浮かぶ花びらを眺めながら。湯けむりの向こうに、湖の月が揺れます。</p>
+    <div class="pic pano"><svg viewBox="300 380 1300 560" preserveAspectRatio="xMidYMid slice" aria-label="湖へひらく露天風呂の全景"><use href="#scene"/></svg><span class="cap">湖畔の露天風呂「月見」</span></div>
+    <div class="two">
+      <div>
+        <div class="pic"><svg viewBox="980 560 620 465" preserveAspectRatio="xMidYMid slice" aria-label="雪の積もる岩と湯けむり"><use href="#scene"/></svg></div>
+        <h3>湖畔の露天風呂「月見」</h3>
+        <p class="sub">湖へせり出した檜の縁の湯船。雪の夜は石灯籠の灯りが白い湯けむりを照らします。</p>
+        <div class="spec"><span>男女入替制</span><span>15:00〜翌10:00</span></div>
       </div>
-      <div class="bath">
-        <svg viewBox="0 0 320 180" aria-label="桜の下の檜風呂"><rect width="320" height="180" fill="#2a2148"/><path d="M0 100 Q80 82 160 92 Q240 82 320 96 V180 H0Z" fill="#433665"/><rect x="60" y="112" width="200" height="50" rx="4" fill="#b98a56"/><rect x="70" y="118" width="180" height="34" rx="3" fill="#6d84a8"/><rect x="60" y="112" width="200" height="6" fill="#d9ad74"/><path d="M320 0 Q250 20 200 60 Q180 76 150 80" stroke="#3a2522" stroke-width="6" fill="none"/><g fill="#f7b9cc"><circle cx="300" cy="14" r="9"/><circle cx="270" cy="22" r="10"/><circle cx="240" cy="36" r="9"/><circle cx="214" cy="54" r="10"/><circle cx="186" cy="68" r="8"/><circle cx="160" cy="78" r="7"/><circle cx="250" cy="14" r="7"/><circle cx="226" cy="28" r="6"/></g><g fill="#fde3ea"><circle cx="110" cy="132" r="2.4"/><circle cx="150" cy="140" r="2"/><circle cx="200" cy="128" r="2.4"/><circle cx="120" cy="60" r="2"/><circle cx="80" cy="90" r="2.2"/></g></svg>
-        <div class="t"><h3>檜の貸切風呂「花筏」</h3><p>桜の古木の下の檜風呂。春は湯面に花びらが浮かび、家族や二人だけで過ごせます。</p><ul class="facts"><li>貸切 50分</li><li>予約制</li><li>檜造り</li></ul></div>
+      <div>
+        <div class="pic"><svg viewBox="1100 80 500 375" preserveAspectRatio="xMidYMid slice" aria-label="月にかかる枝"><use href="#scene"/></svg></div>
+        <h3>貸切風呂「花筏」</h3>
+        <p class="sub">桜の古木の下の檜風呂。春は湯面に花びらが浮かび、おふたりだけの時間を過ごせます。</p>
+        <div class="spec"><span>貸切50分</span><span>ご到着時に予約</span></div>
       </div>
     </div>
-    <div class="spring-wrap">
+    <div class="quality">
       <div><b>単純温泉</b><span>肌あたりのやわらかな湯</span></div>
-      <div><b>男女別 内湯2</b><span>露天風呂付き</span></div>
-      <div><b>貸切風呂 1</b><span>ご到着時に予約</span></div>
+      <div><b>大浴場 二</b><span>男女別・露天付き</span></div>
+      <div><b>貸切風呂 一</b><span>檜造り</span></div>
     </div>
-    <p class="note" style="color:#a9a6c0">泉質・営業時間は見本です。</p>
+    <p class="note">泉質・営業時間は見本です。</p>
   </div>
 </section>
 
 <section class="band" id="food">
   <div class="wrap">
-    <div class="food-top">
-      <div>
-        <p class="kicker">お料理</p>
-        <h2>湖と遠州灘の恵みを、炉端と鍋で</h2>
-        <p class="lead" style="margin-top:18px">浜名湖は海水と淡水がまじわる汽水湖。牡蠣、うなぎ、どうまん蟹など、湖ならではの魚介に恵まれています。朝に揚がった地物を、料理長が季節の献立に仕立てます。</p>
-        <a class="btn ghost" href="#plans" style="color:var(--shu-t);margin-top:8px">料理自慢のプランを見る</a>
+    <div class="cuisine">
+      <div class="pic">
+        <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-label="黒漆の膳に並ぶ会席料理">
+          <defs>
+            <linearGradient id="tbl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1d15"/><stop offset="1" stop-color="#0d0907"/></linearGradient>
+            <linearGradient id="urushi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1a16"/><stop offset=".5" stop-color="#0c0807"/><stop offset="1" stop-color="#1a100d"/></linearGradient>
+            <radialGradient id="glaze" cx=".4" cy=".35"><stop offset="0" stop-color="#ece6da"/><stop offset=".75" stop-color="#bdb3a3"/><stop offset="1" stop-color="#7a7064"/></radialGradient>
+            <radialGradient id="glaze2" cx=".4" cy=".35"><stop offset="0" stop-color="#3d4a4f"/><stop offset="1" stop-color="#151b1e"/></radialGradient>
+            <radialGradient id="redl" cx=".4" cy=".35"><stop offset="0" stop-color="#9b2f1e"/><stop offset=".8" stop-color="#5a160c"/><stop offset="1" stop-color="#2a0a05"/></radialGradient>
+            <radialGradient id="kaki" cx=".4" cy=".4"><stop offset="0" stop-color="#f4ede0"/><stop offset=".6" stop-color="#d9cbb3"/><stop offset="1" stop-color="#8c7b62"/></radialGradient>
+            <linearGradient id="tuna" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9566a"/><stop offset="1" stop-color="#8e2335"/></linearGradient>
+            <linearGradient id="tai" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf3ee"/><stop offset="1" stop-color="#e6c9c2"/></linearGradient>
+            <radialGradient id="spot" cx=".45" cy=".45"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".22"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#tbl)"/>
+          <g stroke="#3b2a1f" stroke-opacity=".4"><path d="M0 80 Q400 60 800 90M0 190 Q400 170 800 200M0 520 Q400 500 800 530"/></g>
+          <rect x="88" y="78" width="624" height="444" rx="14" fill="#000" opacity=".5" transform="translate(10 14)"/>
+          <rect x="88" y="78" width="624" height="444" rx="14" fill="url(#urushi)"/>
+          <rect x="104" y="94" width="592" height="412" rx="8" fill="none" stroke="#3a2620" stroke-width="2"/>
+          <!-- sashimi plate -->
+          <ellipse cx="300" cy="226" rx="140" ry="98" fill="#000" opacity=".45" transform="translate(8 10)"/>
+          <ellipse cx="300" cy="226" rx="140" ry="98" fill="url(#glaze)"/>
+          <ellipse cx="300" cy="226" rx="112" ry="76" fill="#d8cfbf" opacity=".6"/>
+          <path d="M230 190 Q260 150 300 180 Q270 214 230 190Z" fill="#3f7a35"/><path d="M232 190 Q266 176 298 181" stroke="#6aa356" fill="none"/>
+          <g><rect x="250" y="200" width="70" height="26" rx="9" fill="url(#tuna)" transform="rotate(-14 285 213)"/><rect x="262" y="222" width="70" height="26" rx="9" fill="url(#tuna)" transform="rotate(-14 297 235)"/><rect x="274" y="244" width="70" height="26" rx="9" fill="url(#tuna)" transform="rotate(-14 309 257)"/></g>
+          <g><path d="M330 180 q40 -14 64 10 q-34 18 -64 -10Z" fill="url(#tai)"/><path d="M336 200 q40 -14 64 10 q-34 18 -64 -10Z" fill="url(#tai)"/><path d="M342 220 q40 -14 64 10 q-34 18 -64 -10Z" fill="url(#tai)"/></g>
+          <path d="M210 252 q14 -16 30 0 q-14 10 -30 0Z" fill="#9dbb5e"/><circle cx="380" cy="268" r="9" fill="#ccdc7a"/>
+          <!-- oyster dish -->
+          <rect x="470" y="130" width="190" height="150" rx="10" fill="#000" opacity=".45" transform="translate(8 10)"/>
+          <rect x="470" y="130" width="190" height="150" rx="10" fill="url(#glaze2)"/>
+          <g><path d="M498 170 q42 -24 70 4 q8 40 -34 50 q-46 -6 -36 -54Z" fill="url(#kaki)"/><path d="M512 182 q26 -12 42 6 q2 22 -22 26 q-24 -6 -20 -32Z" fill="#cbbfa8"/><path d="M570 208 q42 -24 70 4 q8 40 -34 50 q-46 -6 -36 -54Z" fill="url(#kaki)"/><path d="M584 220 q26 -12 42 6 q2 22 -22 26 q-24 -6 -20 -32Z" fill="#cbbfa8"/><rect x="612" y="160" width="16" height="12" rx="3" fill="#e8d24a"/></g>
+          <!-- lidded owan -->
+          <circle cx="250" cy="420" r="66" fill="#000" opacity=".5" transform="translate(8 10)"/>
+          <circle cx="250" cy="420" r="66" fill="url(#redl)"/><circle cx="250" cy="420" r="50" fill="none" stroke="#c8a25a" stroke-width="1.5" opacity=".6"/><circle cx="250" cy="420" r="16" fill="#3a0c06"/><path d="M215 390 q20 -14 40 -10" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <!-- small bowl -->
+          <circle cx="430" cy="400" r="54" fill="#000" opacity=".45" transform="translate(6 8)"/>
+          <circle cx="430" cy="400" r="54" fill="url(#glaze)"/><circle cx="430" cy="400" r="40" fill="#5d3b22"/><ellipse cx="420" cy="392" rx="22" ry="12" fill="#a76a34"/><ellipse cx="440" cy="410" rx="18" ry="10" fill="#8a5428"/><path d="M412 384 q20 -6 34 4" stroke="#e9d6a8" stroke-width="2" fill="none"/>
+          <!-- sake cup -->
+          <circle cx="580" cy="410" r="34" fill="#000" opacity=".45" transform="translate(5 6)"/>
+          <circle cx="580" cy="410" r="34" fill="url(#glaze)"/><circle cx="580" cy="410" r="24" fill="#cfc5b2"/><circle cx="580" cy="410" r="24" fill="#f3eee2" opacity=".5"/>
+          <!-- chopsticks -->
+          <rect x="640" y="300" width="8" height="190" rx="3" fill="#c9a072" transform="rotate(8 644 395)"/><rect x="654" y="300" width="8" height="190" rx="3" fill="#b88c5c" transform="rotate(8 658 395)"/>
+          <rect x="626" y="440" width="44" height="14" rx="7" fill="#6b7a80"/>
+          <rect width="800" height="600" fill="url(#spot)"/>
+        </svg>
+        <span class="cap">冬の会席より</span>
       </div>
-      <svg viewBox="0 0 520 360" aria-label="土鍋と刺身の盛り合わせ">
-        <rect width="520" height="360" fill="#2a1f1a"/>
-        <rect y="250" width="520" height="110" fill="#4a3326"/><rect y="250" width="520" height="6" fill="#6b4a36"/>
-        <ellipse cx="200" cy="268" rx="150" ry="22" fill="#000" opacity=".35"/>
-        <path d="M70 180 Q70 270 200 270 Q330 270 330 180Z" fill="#2b2622"/><path d="M80 186 Q86 256 200 258 Q240 258 262 250 Q120 248 80 186Z" fill="#3e3731"/>
-        <ellipse cx="200" cy="180" rx="134" ry="34" fill="#1d1916"/><ellipse cx="200" cy="182" rx="122" ry="28" fill="#c98a4a"/>
-        <g><ellipse cx="150" cy="178" rx="22" ry="10" fill="#e9dcc8"/><ellipse cx="146" cy="176" rx="12" ry="5" fill="#cbb79c"/><ellipse cx="200" cy="186" rx="24" ry="10" fill="#e9dcc8"/><ellipse cx="196" cy="184" rx="13" ry="5" fill="#cbb79c"/><ellipse cx="250" cy="176" rx="20" ry="9" fill="#e9dcc8"/><rect x="170" y="160" width="30" height="12" rx="3" fill="#f3efe6"/><path d="M228 192 q20 -10 40 0" stroke="#4f8a3a" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M110 188 q20 -6 34 4" stroke="#4f8a3a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="290" cy="184" r="8" fill="#e07b3a"/></g>
-        <ellipse class="steam" cx="180" cy="140" rx="60" ry="30" fill="url(#st)" style="animation-delay:-2s"/><ellipse class="steam" cx="230" cy="140" rx="50" ry="26" fill="url(#st)" style="animation-delay:-6s"/>
-        <rect x="360" y="226" width="140" height="28" rx="3" fill="#f0e6d2"/><rect x="360" y="226" width="140" height="5" fill="#fff"/>
-        <g><path d="M372 226 q14 -22 30 0Z" fill="#e9826a"/><path d="M398 226 q14 -24 30 0Z" fill="#f09a80"/><path d="M426 226 q12 -18 26 0Z" fill="#f3f1ec"/><path d="M448 226 q14 -22 32 0Z" fill="#f3f1ec"/><circle cx="486" cy="220" r="7" fill="#5f9a3c"/></g>
-        <text x="200" y="330" fill="#e9d9bd" font-size="17" text-anchor="middle" font-family="Shippori Mincho,serif">浜名湖牡蠣の土手鍋</text>
-        <text x="430" y="300" fill="#e9d9bd" font-size="15" text-anchor="middle" font-family="Shippori Mincho,serif">地魚のお造り</text>
-      </svg>
+      <div>
+        <p class="label">食</p>
+        <h2>湖と遠州灘の恵みを、ひと皿ずつ</h2>
+        <p style="margin-top:22px">浜名湖は海水と淡水がまじわる汽水の湖。牡蠣、うなぎ、どうまん蟹など、この湖ならではの魚介に恵まれています。朝に揚がった地物を、料理長が季節の会席に仕立てます。</p>
+        <p class="sub">お食事は個室の食事処、または離れのお部屋にて。</p>
+      </div>
     </div>
 
-    <div class="menu" id="menu"></div>
+    <div class="kondate" id="menu"></div>
 
-    <h3 style="margin-top:56px;font-size:clamp(22px,2.6vw,28px)">名物の鍋</h3>
     <div class="nabe" id="nabe"></div>
   </div>
 </section>
 
-<section class="band shiki">
+<section class="band" style="padding-top:0">
   <div class="wrap">
-    <h2>旬のめぐり</h2>
-    <p style="margin-top:12px;max-width:40em">季節の景色と食材の旬。お越しの時期の目安にどうぞ。</p>
-    <div class="months" id="months"></div>
-    <div class="rows" id="rows"></div>
-    <p class="note" style="color:#ffe0d6">時期は年により前後します。</p>
+    <p class="label">旬の暦</p>
+    <h2>景色と食材のめぐり</h2>
+    <div class="cal"><div class="cal-in" id="cal"></div></div>
+    <p class="note">時期は年により前後します。</p>
   </div>
 </section>
 
-<section class="band" id="rooms">
+<section class="band dark" id="rooms">
   <div class="wrap">
-    <p class="kicker">お部屋</p>
+    <p class="label">客室</p>
     <h2>湖へひらく、木の部屋</h2>
-    <p class="lead" style="margin-top:18px">全室から浜名湖を望みます。大正の本館の数寄屋造りから、露天風呂付きの離れまで、全十二室。</p>
-    <div class="rooms" id="roomList"></div>
+    <div class="pic room-hero">
+      <svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-label="障子越しに湖と月を望む和室">
+        <defs>
+          <clipPath id="win"><rect x="330" y="110" width="940" height="430"/></clipPath>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2119"/><stop offset="1" stop-color="#4a3a2b"/></linearGradient>
+          <linearGradient id="tatami" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d7449"/><stop offset="1" stop-color="#3d3822"/></linearGradient>
+          <linearGradient id="tbl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1f15"/><stop offset="1" stop-color="#140906"/></linearGradient>
+          <radialGradient id="andon"><stop offset="0" stop-color="#ffdca8" stop-opacity=".5"/><stop offset="1" stop-color="#ffb870" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="800" fill="url(#wall)"/>
+        <g clip-path="url(#win)"><svg x="330" y="110" width="940" height="430" viewBox="560 160 940 430" preserveAspectRatio="xMidYMid slice"><use href="#scene"/></svg></g>
+        <g fill="none" stroke="#120c08" stroke-width="14"><rect x="330" y="110" width="940" height="430"/><line x1="800" y1="110" x2="800" y2="540"/></g>
+        <rect x="280" y="80" width="1040" height="32" fill="#120c08"/><rect x="280" y="538" width="1040" height="22" fill="#5a4330"/><rect x="280" y="538" width="1040" height="3" fill="#a07e5a" opacity=".6"/>
+        <!-- shoji panels drawn open at sides -->
+        <g id="shoji"></g>
+        <rect y="560" width="1600" height="240" fill="url(#tatami)"/>
+        <g stroke="#2a2617" stroke-opacity=".7" stroke-width="2"><path d="M0 640 H1600M600 560 L520 800M1000 560 L1080 800"/></g>
+        <rect y="560" width="1600" height="8" fill="#1c140e"/>
+        <ellipse cx="800" cy="720" rx="330" ry="40" fill="#000" opacity=".45"/>
+        <path d="M520 640 H1080 L1110 680 H490Z" fill="url(#tbl2)"/><path d="M520 640 H1080" stroke="#7a4a32" stroke-width="2"/>
+        <rect x="510" y="680" width="580" height="18" fill="#0c0604"/>
+        <ellipse cx="800" cy="650" rx="240" ry="8" fill="#ffe0b0" opacity=".08"/>
+        <rect x="560" y="600" width="70" height="40" fill="#1e1612"/><rect x="950" y="600" width="70" height="40" fill="#1e1612"/>
+        <g transform="translate(1400 420)"><rect x="-38" y="0" width="76" height="140" fill="#f2e6cc"/><g stroke="#3a2a1d" stroke-width="4"><rect x="-38" y="0" width="76" height="140" fill="none"/><line x1="0" y1="0" x2="0" y2="140"/><line x1="-38" y1="70" x2="38" y2="70"/></g><rect x="-42" y="140" width="84" height="12" fill="#2a1d14"/><circle cx="0" cy="70" r="260" fill="url(#andon)"/></g>
+      </svg>
+      <span class="cap">本館 数寄屋の和室</span>
+    </div>
+    <div class="types" id="roomList"></div>
   </div>
 </section>
 
-<section class="band" id="plans" style="padding-top:0">
+<section class="band" id="plans">
   <div class="wrap">
-    <p class="kicker">宿泊プラン</p>
+    <p class="label">宿泊プラン</p>
     <h2>季節のおすすめ</h2>
     <div class="plans" id="planList"></div>
-    <p class="note">料金・プラン内容は見本です。1泊2食付、2名1室利用時のお一人様料金（税込）。</p>
+    <p class="note">料金・内容は見本です。1泊2食付、2名1室ご利用時のお一人様料金（税込）。</p>
   </div>
 </section>
 
-<section class="band reserve" id="reserve">
+<section class="band dark" id="reserve">
   <div class="wrap rgrid">
-    <div class="access">
-      <p class="kicker">ご予約・アクセス</p>
-      <h2>お電話でもどうぞ</h2>
-      <p style="margin-top:18px">空室状況はお電話（9:00〜20:00）でもご案内しています。</p>
+    <div>
+      <p class="label">ご予約・交通</p>
+      <h2>お待ちしております</h2>
+      <p class="sub" style="margin-top:20px">空室状況はお電話でもご案内しております（9:00〜20:00）。</p>
       <a class="tel" href="tel:0535550000">053-555-0000</a>
-      <dl>
+      <dl class="acc">
         <dt>所在地</dt><dd>静岡県浜松市　浜名湖畔</dd>
-        <dt>お車</dt><dd>東名高速・浜松西ICより約20分／無料駐車場あり</dd>
-        <dt>電車</dt><dd>JR東海道本線の最寄り駅より無料送迎（要予約）</dd>
-        <dt>チェックイン</dt><dd>15:00〜18:00　チェックアウト 10:00</dd>
+        <dt>お車</dt><dd>東名高速・浜松西ICより約20分　駐車場あり</dd>
+        <dt>電車</dt><dd>JR東海道本線の最寄り駅より送迎（要予約）</dd>
+        <dt>時間</dt><dd>チェックイン 15:00　チェックアウト 11:00</dd>
       </dl>
-      <p class="note" style="color:#a9a6c0">電話番号・所在地は見本です。</p>
+      <p class="note">電話番号・所在地は見本です。</p>
     </div>
     <form id="f">
       <label>ご到着日<input type="date" id="f-date" required></label>
       <label>泊数<select id="f-nights"><option>1泊</option><option>2泊</option><option>3泊</option></select></label>
-      <label>大人<select id="f-adults"><option>1名</option><option selected>2名</option><option>3名</option><option>4名</option><option>5名</option></select></label>
-      <label>お子様<select id="f-kids"><option>なし</option><option>1名</option><option>2名</option><option>3名</option></select></label>
+      <label>大人<select id="f-adults"><option>1名</option><option selected>2名</option><option>3名</option><option>4名</option></select></label>
+      <label>お子様<select id="f-kids"><option>なし</option><option>1名</option><option>2名</option></select></label>
       <label class="full">プラン<select id="f-plan"></select></label>
-      <label class="full">お名前<input id="f-name" autocomplete="name" required placeholder="浜名 花子"></label>
+      <label class="full">お名前<input id="f-name" autocomplete="name" required></label>
       <label class="full">ご要望<textarea id="f-msg" placeholder="記念日、苦手な食材など"></textarea></label>
-      <button class="btn" type="submit">空室を問い合わせる</button>
+      <button class="btn fill" type="submit">空室を問い合わせる</button>
       <div id="done" role="status"></div>
     </form>
   </div>
@@ -386,8 +491,8 @@ footer .logo{color:#fff}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top"><i>湖</i>湖月楼</a>
-    <span>浜名湖畔の老舗旅館　湖月楼（宿名・連絡先は見本です）</span>
+    <a class="logo" href="#top"><b>湖月楼</b></a>
+    <span>浜名湖畔の湯宿　宿名・連絡先・料金は見本です</span>
   </div>
 </footer>
 
@@ -395,89 +500,105 @@ footer .logo{color:#fff}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seed=11;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 
-/* menu */
+/* scene details */
+$('#stars').innerHTML=rep(140,()=>`<circle cx="${(rnd()*1600).toFixed(0)}" cy="${(rnd()*400).toFixed(0)}" r="${(rnd()*1.2+.3).toFixed(2)}" opacity="${(rnd()*.6+.15).toFixed(2)}"/>`);
+$('#shore').innerHTML=rep(46,()=>{const x=rnd()*1600;return `<circle cx="${x.toFixed(0)}" cy="${(548+rnd()*10).toFixed(0)}" r="${(rnd()*1.3+.6).toFixed(1)}" opacity="${(rnd()*.5+.4).toFixed(2)}"/>`});
+$('#refl').innerHTML=rep(30,()=>`<rect x="${(rnd()*1600).toFixed(0)}" y="${(566+rnd()*40).toFixed(0)}" width="1.6" height="${(8+rnd()*26).toFixed(0)}"/>`);
+$('#glitter').innerHTML=rep(46,i=>{const y=566+i*4.4,w=(10+rnd()*80)*(1-i/60),x=1130+(rnd()-.5)*40*(1+i/20)-w/2;return `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="1.6" fill="#fff3d6" opacity="${(.75-i/70).toFixed(2)}"/>`});
+$('#ripples').innerHTML=rep(16,i=>`<ellipse cx="${(80+rnd()*1440).toFixed(0)}" cy="${(790+i*7).toFixed(0)}" rx="${(60+rnd()*160).toFixed(0)}" ry="${(2+i*.3).toFixed(1)}"/>`);
+$('#grain').innerHTML=rep(40,()=>{const x=rnd()*1600;return `<path d="M${x.toFixed(0)} 912 q${(30+rnd()*60).toFixed(0)} ${(rnd()*6-3).toFixed(1)} ${(80+rnd()*120).toFixed(0)} ${(rnd()*16).toFixed(0)}" fill="none"/>`});
+$('#floaters').innerHTML=rep(26,()=>`<ellipse cx="${(80+rnd()*1440).toFixed(0)}" cy="${(785+rnd()*110).toFixed(0)}" rx="${(4+rnd()*3).toFixed(1)}" ry="2" transform="rotate(${(rnd()*180).toFixed(0)})" transform-origin="center" transform-box="fill-box" opacity="${(.5+rnd()*.5).toFixed(2)}"/>`);
+$('#rafters').innerHTML=rep(24,i=>{const x=90+i*66;return `<rect x="${x}" y="78" width="26" height="${30+Math.sin(i/23*Math.PI)*6}" rx="1"/><rect x="${x}" y="78" width="26" height="3" fill="#4d3a2b"/>`});
+const pts=[[-20,14],[-60,20],[-100,28],[-140,42],[-180,64],[-215,90],[-245,114],[-280,138],[-315,160],[-350,178],[-390,188],[-160,32],[-200,24],[-240,26],[-268,30],[-70,50],[-90,80],[-115,110],[-138,138],[-255,160],[-270,195],[-290,222],[-308,248],[-360,158],[-400,152],[-428,150],[-30,30],[-120,60],[-225,100],[-330,190]];
+$('#blooms').innerHTML=pts.map(([x,y])=>rep(7,()=>{const dx=(rnd()-.5)*36,dy=(rnd()-.55)*28,r=4+rnd()*8;return `<circle cx="${(x+dx).toFixed(1)}" cy="${(y+dy).toFixed(1)}" r="${r.toFixed(1)}" fill="url(#bl)" opacity="${(.75+rnd()*.25).toFixed(2)}"/>`})).join('');
+$('#shoji').innerHTML=[[60,240],[1300,240]].map(([x,w])=>`<rect x="${x}" y="110" width="${w}" height="430" fill="#e9dcc0" opacity=".88"/>${rep(4,i=>`<line x1="${x+w/4*(i+1)}" y1="110" x2="${x+w/4*(i+1)}" y2="540" stroke="#3a2a1d" stroke-width="3"/>`)}${rep(6,i=>`<line x1="${x}" y1="${110+430/6*(i+1)}" x2="${x+w}" y2="${110+430/6*(i+1)}" stroke="#3a2a1d" stroke-width="3"/>`)}<rect x="${x}" y="110" width="${w}" height="430" fill="none" stroke="#1a120c" stroke-width="10"/>`).join('');
+
+/* grain texture */
+{const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d'),im=g.createImageData(180,180);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}g.putImageData(im,0,0);$('#grainOver').style.backgroundImage=`url(${c.toDataURL()})`;}
+
+/* content */
 const menu=[
- ['湖','浜名湖の牡蠣','冬の湖で身の締まった牡蠣を、焼きと酢牡蠣で。'],
- ['湖','うなぎの白焼き','地焼きで香ばしく、わさび醤油と山椒塩で。'],
- ['湖','どうまん蟹','湖に棲む希少な蟹。夏から秋の限られた時期だけ。'],
- ['海','遠州灘の地魚のお造り','その朝の水揚げから、料理長が選びます。'],
- ['海','舞阪のしらす','春と秋の生しらす、釜揚げは通年で朝食に。'],
- ['里','三ヶ日みかんの甘味','湖の北、三ヶ日のみかんで仕立てる食後の一品。']
+ ['湖の幸','浜名湖の牡蠣','冬の湖で身の締まった牡蠣を、焼きと酢牡蠣で。'],
+ ['湖の幸','うなぎの白焼き','地焼きで香ばしく、わさび醤油と山椒塩で。'],
+ ['湖の幸','どうまん蟹','湖に棲む希少な蟹。夏から秋の限られた時期だけ。'],
+ ['海の幸','遠州灘の地魚','その朝の水揚げから、料理長が選んでお造りに。'],
+ ['海の幸','舞阪のしらす','春と秋の生しらす。釜揚げは朝食に。'],
+ ['里の幸','三ヶ日みかん','湖の北、三ヶ日のみかんで仕立てる水菓子。']
 ];
-$('#menu').innerHTML=menu.map(([m,n,d])=>`<div><span class="m">${m}の幸</span><h3>${n}</h3><p>${d}</p></div>`).join('');
-
+$('#menu').innerHTML=menu.map(([k,n,d])=>`<div><span class="k">${k}</span><h3>${n}</h3><p>${d}</p></div>`).join('');
 const nabe=[
- ['遠州とらふぐのてっちり','11月〜2月','ふぐのあらで引いた出汁に、身と白子を。締めは雑炊で。'],
- ['浜名湖牡蠣の土手鍋','12月〜3月','土鍋の縁に塗った自家製味噌を溶かしながら、ぷっくりの牡蠣を。'],
- ['すっぽん鍋','通年','浜名湖は古くからの養殖地。滋味深いスープは冬の湯上がりに。']
+ ['遠州とらふぐのてっちり','十一月〜二月','ふぐのあらで引いた出汁に、身と白子を。締めは雑炊で。'],
+ ['浜名湖牡蠣の土手鍋','十二月〜三月','土鍋の縁に塗った自家製味噌を溶かしながら、ふっくらとした牡蠣を。'],
+ ['すっぽん鍋','通年','古くからの養殖地ならではの一品。滋味深いスープを湯上がりに。']
 ];
-$('#nabe').innerHTML=nabe.map(([n,w,d])=>`<article><span class="when">${w}</span><h3>${n}</h3><p style="color:var(--sub);margin-top:8px">${d}</p></article>`).join('');
+$('#nabe').innerHTML=nabe.map(([n,w,d])=>`<article><span class="when">名物の鍋　${w}</span><h3>${n}</h3><p>${d}</p></article>`).join('');
 
-/* season strip */
-$('#months').innerHTML=Array.from({length:12},(_,i)=>`<span>${i+1}月</span>`).join('');
-const merged=[['雪見の湯',[[1,2]]],['夜桜の湯',[[3,4]]],['牡蠣',[[1,3],[12,12]]],['とらふぐ',[[1,2],[11,12]]],['生しらす',[[4,5],[9,10]]],['どうまん蟹',[[7,10]]],['うなぎ',[[6,8]]]];
-$('#rows').innerHTML=merged.map(([n,rs])=>`<div class="row">${rs.map(([a,b])=>`<i style="left:${(a-1)/12*100}%;width:${(b-a+1)/12*100}%">${n}</i>`).join('')}</div>`).join('');
+const cal=[['雪見の湯',[[1,2]],1],['夜桜の湯',[[3.6,4.4]],1],['牡蠣',[[1,3],[12,12]]],['とらふぐ',[[1,2],[11,12]]],['生しらす',[[4,5],[9,10]]],['どうまん蟹',[[7,10]]],['うなぎ',[[6,8]]]];
+$('#cal').innerHTML=`<div class="months"><span></span>${rep(12,i=>`<span>${i+1}月</span>`)}</div>`+cal.map(([n,rs,s])=>`<div class="crow"><b>${n}</b><div class="track">${rs.map(([a,b])=>`<i class="${s?'':'k'}" style="left:calc(${(a-1)/12*100}% + 4px);width:calc(${(b-a+1)/12*100}% - 8px)"></i>`).join('')}</div></div>`).join('');
 
-/* rooms */
 const rooms=[
- ['本館 数寄屋 和室','大正の木造本館。格子窓の向こうに湖。10畳＋広縁','#c9a46c','#8a6a44'],
- ['湖見台 和洋室','高台の二階、窓いっぱいの湖と夕景。ツインベッド','#d9c7a8','#6d84a8'],
- ['離れ 露天風呂付き','庭に面した一棟。専用の檜露天で湖の月を','#b98a56','#4d6a8f']
+ ['本館 数寄屋の和室','大正の木造本館。格子窓の向こうに湖、広縁で月見を。','10畳＋広縁　4室'],
+ ['湖見台 和洋室','高台の二階、窓いっぱいの湖と夕景。ツインベッド。','和室8畳＋寝室　6室'],
+ ['離れ 露天風呂付き','庭に面した一棟。専用の檜露天で湖の月を。','和室12畳＋露天風呂　2棟']
 ];
-const roomSvg=(a,b,i)=>`<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#efe4cf"/><rect x="0" y="150" width="300" height="50" fill="${a}"/><g stroke="#8a6a44" stroke-width="1" opacity=".5">${[0,1,2,3,4,5].map(k=>`<line x1="${k*60}" y1="150" x2="${k*60}" y2="200"/>`).join('')}</g><rect x="40" y="30" width="220" height="110" fill="#1c2442"/><rect x="40" y="30" width="220" height="110" fill="${i==1?'#c96b4a':'#2b3766'}" opacity="${i==1?.7:1}"/><path d="M40 100 Q150 86 260 98 V140 H40Z" fill="${b}"/>${i==1?'<circle cx="190" cy="90" r="14" fill="#ffcf85"/>':'<circle cx="200" cy="60" r="10" fill="#fff8e6"/>'}<g fill="none" stroke="#3a2b22" stroke-width="5"><rect x="40" y="30" width="220" height="110"/><line x1="150" y1="30" x2="150" y2="140"/></g><g stroke="#3a2b22" stroke-width="1.5">${[1,2,3,4,5,6,7].map(k=>`<line x1="40" y1="${30+k*13.75}" x2="260" y2="${30+k*13.75}" opacity=".35"/>`).join('')}</g>${i==2?'<ellipse cx="150" cy="176" rx="90" ry="14" fill="#6d84a8"/><rect x="58" y="160" width="184" height="6" fill="#b98a56"/>':'<rect x="105" y="164" width="90" height="10" rx="2" fill="#5a3f2c"/><rect x="115" y="174" width="6" height="16" fill="#5a3f2c"/><rect x="179" y="174" width="6" height="16" fill="#5a3f2c"/>'}<rect x="0" y="0" width="300" height="14" fill="#3a2b22"/></svg>`;
-$('#roomList').innerHTML=rooms.map(([n,d,a,b],i)=>`<div class="room">${roomSvg(a,b,i)}<div class="t"><h3>${n}</h3><p>${d}</p></div></div>`).join('');
+$('#roomList').innerHTML=rooms.map(([n,d,s])=>`<article><h3>${n}</h3><p>${d}</p><span class="sz">${s}</span></article>`).join('');
 
-/* plans */
 const plans=[
- ['雪見露天と遠州とらふぐ会席','12月〜2月　てっちり・ふぐ刺し・唐揚げに、湖畔の雪見露天を。',32000],
- ['浜名湖牡蠣づくし 土手鍋プラン','12月〜3月　焼き牡蠣、酢牡蠣、土手鍋、牡蠣ごはん。',26000],
- ['夜桜露天と春の地魚会席','3月下旬〜4月　生しらすと桜鯛、夜桜の貸切風呂付き。',28000],
- ['離れ 露天風呂付き 特選会席','通年　うなぎ白焼き、地魚のお造り、すっぽん鍋。',45000]
+ ['十二月〜二月','雪見露天と遠州とらふぐ会席','てっちり、ふぐ刺し、唐揚げ。湖畔の雪見露天とともに。',38000],
+ ['十二月〜三月','浜名湖牡蠣づくし','焼き牡蠣、酢牡蠣、土手鍋、牡蠣ごはん。',30000],
+ ['三月下旬〜四月','夜桜露天と春の会席','生しらすと桜鯛、夜桜の貸切風呂付き。',34000],
+ ['通年','離れ 露天風呂付き 特選会席','うなぎ白焼き、地魚のお造り、すっぽん鍋。',58000]
 ];
-$('#planList').innerHTML=plans.map(([n,d,p])=>`<div class="plan"><div><h3>${n}</h3><p>${d}</p></div><div class="price">${p.toLocaleString('ja-JP')}円〜<small>お一人様</small></div></div>`).join('');
-$('#f-plan').innerHTML=plans.map(([n])=>`<option>${n}</option>`).join('')+'<option>お部屋・料理のおまかせ</option>';
+$('#planList').innerHTML=plans.map(([w,n,d,p])=>`<div class="plan"><span class="when">${w}</span><div><h3>${n}</h3><p>${d}</p></div><div class="price">${p.toLocaleString('ja-JP')}円〜<small>お一人様</small></div></div>`).join('');
+$('#f-plan').innerHTML=plans.map(p=>`<option>${p[1]}</option>`).join('')+'<option>おまかせ</option>';
 {const d=new Date();d.setDate(d.getDate()+14);$('#f-date').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-
 $('#f').addEventListener('submit',e=>{
   e.preventDefault();
-  const v=id=>$('#'+id).value;
-  const out=$('#done');
+  const v=id=>$('#'+id).value,out=$('#done');
   out.style.display='block';
-  out.innerHTML=`<b>お問い合わせ内容の確認（見本ページのため送信はされません）</b><br>${esc(v('f-name'))} 様　${esc(v('f-date'))} より ${esc(v('f-nights'))}・大人${esc(v('f-adults'))}・お子様${esc(v('f-kids'))}<br>${esc(v('f-plan'))}<br>実際のご予約はお電話でお願いいたします。`;
+  out.innerHTML=`お問い合わせ内容の確認（見本ページのため送信はされません）<br>${esc(v('f-name'))} 様　${esc(v('f-date'))}より${esc(v('f-nights'))}　大人${esc(v('f-adults'))}　お子様${esc(v('f-kids'))}<br>${esc(v('f-plan'))}`;
 });
 
-/* header */
 const hd=$('#hd');
 addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>40),{passive:true});
 
-/* branch blossoms / snow */
-const pts=[[-20,46],[-50,52],[-90,62],[-120,76],[-160,96],[-190,112],[-220,132],[-250,150],[-280,172],[-310,192],[-345,206],[-180,72],[-215,62],[-250,60],[-85,90],[-100,120],[-125,148],[-255,190],[-270,220],[-290,248],[-60,48],[-140,84],[-235,140],[-330,200]];
-let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
-$('#blooms').innerHTML=pts.map(([x,y])=>{let s='';for(let k=0;k<4;k++){const dx=(rnd()-.5)*30,dy=(rnd()-.6)*22,r=6+rnd()*8;s+=`<circle cx="${x+dx}" cy="${y+dy}" r="${r}" fill="var(${k%2?'--bloom2':'--bloom'})"/>`}return s}).join('');
-
-/* particles */
+/* particles with depth */
 const cv=$('#fx'),cx=cv.getContext('2d'),hero=$('.hero');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W=0,H=0,P=[],mode='winter',raf=0;
+let W=0,H=0,P=[],mode='winter';
 const size=()=>{const r=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);};
-const make=init=>({x:Math.random()*W,y:init?Math.random()*H:-20,r:mode=='winter'?1+Math.random()*2.6:3+Math.random()*3,vy:mode=='winter'?.4+Math.random()*.9:.6+Math.random()*.9,vx:mode=='winter'?(Math.random()-.5)*.4:.5+Math.random()*.9,a:Math.random()*6.28,va:(Math.random()-.5)*.06,ph:Math.random()*6.28});
-const fill=()=>{const n=Math.round(Math.min(160,W*H/9000));P=Array.from({length:n},()=>make(true));};
+const make=init=>{const z=Math.random()**1.6;return{z,x:Math.random()*W,y:init?Math.random()*H:-30,a:Math.random()*6.28,va:(Math.random()-.5)*.05,ph:Math.random()*6.28,sp:.5+Math.random()*.5}};
+const fill=()=>{P=Array.from({length:Math.round(Math.min(220,W*H/6000))},()=>make(true)).sort((a,b)=>a.z-b.z);};
+const petal=(r)=>{cx.beginPath();cx.moveTo(0,-r);cx.bezierCurveTo(r*.9,-r*.8,r*.8,r*.6,0,r);cx.bezierCurveTo(-r*.8,r*.6,-r*.9,-r*.8,0,-r);cx.fill();};
 const draw=()=>{
   cx.clearRect(0,0,W,H);
+  const win=mode=='winter';
   for(const p of P){
-    if(!reduce){p.ph+=.02;p.y+=p.vy;p.x+=p.vx+Math.sin(p.ph)*.4;p.a+=p.va;}
-    if(p.y>H+20||p.x>W+20){Object.assign(p,make(false));if(mode=='spring'&&Math.random()<.5){p.x=-10;p.y=Math.random()*H*.6;}}
-    if(mode=='winter'){cx.fillStyle='rgba(255,255,255,.85)';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill();}
-    else{cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle='rgba(250,190,208,.9)';cx.beginPath();cx.ellipse(0,0,p.r,p.r*.6,0,0,6.28);cx.fill();cx.restore();}
+    const z=p.z,r=win?.8+z*5.5:2+z*9;
+    if(!reduce){p.ph+=.015;p.y+=(win?.35:.45)*(.4+z*2.2)*p.sp;p.x+=(win?Math.sin(p.ph)*.5:.5+z*1.2+Math.sin(p.ph)*.6);p.a+=p.va*(1+z);}
+    if(p.y>H+30||p.x>W+30){const n=make(false);n.z=p.z;Object.assign(p,n);if(!win&&Math.random()<.5){p.x=-20;p.y=Math.random()*H*.7;}}
+    cx.save();cx.translate(p.x,p.y);
+    if(z>.82){cx.globalAlpha=.35;}else cx.globalAlpha=.55+z*.4;
+    if(win){
+      if(z>.82){const g=cx.createRadialGradient(0,0,0,0,0,r*1.6);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=g;cx.beginPath();cx.arc(0,0,r*1.6,0,6.28);cx.fill();}
+      else{cx.fillStyle='#fff';cx.beginPath();cx.arc(0,0,r*.6,0,6.28);cx.fill();}
+    }else{
+      cx.rotate(p.a);cx.scale(1,.55+.45*Math.abs(Math.sin(p.ph*2)));
+      cx.fillStyle=z>.82?'rgba(246,190,206,.7)':'#f6c4d3';petal(r*.6);
+      if(z<=.82){cx.fillStyle='rgba(214,110,140,.5)';cx.beginPath();cx.arc(0,-r*.35,r*.12,0,6.28);cx.fill();}
+    }
+    cx.restore();
   }
-  if(!reduce)raf=requestAnimationFrame(draw);
+  if(!reduce)requestAnimationFrame(draw);
 };
 const ro=new ResizeObserver(()=>{size();fill();if(reduce)draw();});ro.observe(hero);
-if(!reduce)raf=requestAnimationFrame(draw);
+if(!reduce)requestAnimationFrame(draw);
 
 const setSeason=m=>{
-  mode=m;hero.classList.toggle('spring',m=='spring');
+  mode=m;document.body.classList.toggle('spring',m=='spring');
   $('#s-winter').setAttribute('aria-pressed',m=='winter');$('#s-spring').setAttribute('aria-pressed',m=='spring');
   fill();if(reduce)draw();
 };
