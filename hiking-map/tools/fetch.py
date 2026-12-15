@@ -19,7 +19,7 @@ out geom;
 out center tags;'''
     for attempt in range(40):
         r_ = subprocess.run(["curl", "-sS", "-m", "180", "-o", out + ".tmp", "--data-urlencode", "data=" + q,
-                             "os.environ.get("OVERPASS_URL", "https://overpass-api.de/api/interpreter")"], capture_output=True, text=True)
+                             os.environ.get("OVERPASS_URL", "https://overpass-api.de/api/interpreter")], capture_output=True, text=True)
         ok = os.path.exists(out + ".tmp") and open(out + ".tmp", encoding="utf-8", errors="ignore").read(200).lstrip().startswith("{")
         if ok:
             try:
