@@ -1,0 +1,82 @@
+[
+  {
+    "anchor": "hook",
+    "text": "PRを、マンガで伝えよう！",
+    "speed": 1.15,
+    "duration": 1.886,
+    "window": 2,
+    "fits": true
+  },
+  {
+    "anchor": "crisis",
+    "text": "でも、絵が描けない…",
+    "speed": 1.15,
+    "duration": 1.402,
+    "window": 2.467,
+    "fits": true
+  },
+  {
+    "anchor": "badge1",
+    "text": "入力、構成、4コマ完成！",
+    "speed": 1.369,
+    "duration": 2.294,
+    "window": 2.367,
+    "fits": true
+  },
+  {
+    "anchor": "hero",
+    "text": "クロードコードで作る、PRマンガ編、はじめます！",
+    "speed": 1.228,
+    "duration": 3.292,
+    "window": 3.367,
+    "fits": true
+  },
+  {
+    "anchor": "intro",
+    "text": "使い方は、たったの3ステップ！",
+    "speed": 1.15,
+    "duration": 2.188,
+    "window": 2.367,
+    "fits": true
+  },
+  {
+    "anchor": "step1",
+    "text": "ステップ1。お店と商品を、入力するだけ。",
+    "speed": 1.303,
+    "duration": 3.01,
+    "window": 3.067,
+    "fits": true
+  },
+  {
+    "anchor": "step2",
+    "text": "ステップ2。AIが、セリフとコマ割りを作ります。",
+    "speed": 1.326,
+    "duration": 3.023,
+    "window": 3.067,
+    "fits": true
+  },
+  {
+    "anchor": "step3",
+    "text": "ステップ3。絵まで自動で完成！",
+    "speed": 1.15,
+    "duration": 2.273,
+    "window": 3.067,
+    "fits": true
+  },
+  {
+    "anchor": "options",
+    "text": "コマ数も、トーンも選べます！",
+    "speed": 1.15,
+    "duration": 1.873,
+    "window": 2.667,
+    "fits": true
+  },
+  {
+    "anchor": "cta",
+    "text": "作り方の全部は、本編で解説します！",
+    "speed": 1.15,
+    "duration": 2.93,
+    "window": 3.467,
+    "fits": true
+  }
+]

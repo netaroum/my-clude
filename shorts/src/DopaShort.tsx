@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import mangaPr from "../scripts/props/manga-pr.json";
 import { SAFE } from "./layout";
+import { NARRATION_ANCHORS, type NarrationLine } from "./narration";
 import { TOTAL_FRAMES as OPENING_FRAMES, sec } from "./timeline";
 import { BODY_BOUNCES, BODY_FRAMES, BODY_SCENES, BODY_SFX, EV, sceneStart, type BodySceneId } from "./body";
 import { DopaOpening, KineticLine, SafeStage, defaultProps as openingDefaults, type DopaOpeningProps } from "./DopaOpening";
@@ -23,14 +24,23 @@ export type BodyScript = {
 };
 type StepScript = { label: string; lines: string[] };
 
-export type DopaShortProps = DopaOpeningProps & { body: BodyScript };
+export type DopaShortProps = DopaOpeningProps & {
+  body: BodyScript;
+  /** ナレーション（npm run narration で public/<narrationDir>/00.wav… を生成） */
+  narration: NarrationLine[];
+  /** 空ならナレーションなし */
+  narrationDir: string;
+};
+
+/** ナレーションがあるときの効果音の音量倍率 */
+const SFX_GAIN_WITH_VOICE = 0.45;
 
 export const SHORT_FRAMES = OPENING_FRAMES + BODY_FRAMES;
 
 /** 既定の台本は scripts/props/manga-pr.json（別テーマは同じ形のJSONを --props で渡す） */
 export const shortDefaults: DopaShortProps = {
   ...openingDefaults,
-  ...(mangaPr as Pick<DopaShortProps, "script" | "body" | "cardLabels">),
+  ...(mangaPr as Pick<DopaShortProps, "script" | "body" | "cardLabels" | "narration" | "narrationDir">),
 };
 
 /** シーン内の配置（すべて中央安全エリア内。ミニキャラ領域 y>=1080 の手前で止める） */
@@ -130,7 +140,7 @@ const Scene: React.FC<{ id: BodySceneId; body: BodyScript }> = ({ id, body }) =>
 };
 
 /** 本編（冒頭の後ろに続く部分） */
-const Body: React.FC<{ body: BodyScript; withSfx: boolean }> = ({ body, withSfx }) => {
+const Body: React.FC<{ body: BodyScript; withSfx: boolean; sfxGain: number }> = ({ body, withSfx, sfxGain }) => {
   const bgList = BODY_SCENES.map((s) => ({ from: sceneStart(s.id), top: s.top, bottom: s.bottom }));
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
@@ -149,7 +159,7 @@ const Body: React.FC<{ body: BodyScript; withSfx: boolean }> = ({ body, withSfx 
       {withSfx &&
         BODY_SFX.map((cue, i) => (
           <Sequence key={i} from={cue.at} durationInFrames={sec(1.2)}>
-            <Audio src={staticFile(`sfx/${cue.file}`)} volume={cue.volume} />
+            <Audio src={staticFile(`sfx/${cue.file}`)} volume={cue.volume * sfxGain} />
           </Sequence>
         ))}
     </AbsoluteFill>
@@ -157,14 +167,25 @@ const Body: React.FC<{ body: BodyScript; withSfx: boolean }> = ({ body, withSfx 
 };
 
 /** 冒頭10.8秒＋本編 = 1本のショート動画 */
-export const DopaShort: React.FC<DopaShortProps> = (props) => (
-  <AbsoluteFill style={{ backgroundColor: "#000" }}>
-    <Sequence durationInFrames={OPENING_FRAMES}>
-      <DopaOpening {...props} showSafeArea={false} />
-    </Sequence>
-    <Sequence from={OPENING_FRAMES} durationInFrames={BODY_FRAMES}>
-      <Body body={props.body} withSfx={props.withSfx} />
-    </Sequence>
-    {props.showSafeArea && <SafeAreaOverlay />}
-  </AbsoluteFill>
-);
+export const DopaShort: React.FC<DopaShortProps> = (props) => {
+  const voice = props.narrationDir !== "" && props.narration.length > 0;
+  const sfxGain = props.sfxGain * (voice ? SFX_GAIN_WITH_VOICE : 1);
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000" }}>
+      <Sequence durationInFrames={OPENING_FRAMES}>
+        <DopaOpening {...props} sfxGain={sfxGain} showSafeArea={false} />
+      </Sequence>
+      <Sequence from={OPENING_FRAMES} durationInFrames={BODY_FRAMES}>
+        <Body body={props.body} withSfx={props.withSfx} sfxGain={sfxGain} />
+      </Sequence>
+      {/* ナレーション：見出しと同じアンカーから開始 */}
+      {voice &&
+        props.narration.map((line, i) => (
+          <Sequence key={i} from={NARRATION_ANCHORS[line.anchor]} layout="none">
+            <Audio src={staticFile(`${props.narrationDir}/${String(i).padStart(2, "0")}.wav`)} />
+          </Sequence>
+        ))}
+      {props.showSafeArea && <SafeAreaOverlay />}
+    </AbsoluteFill>
+  );
+};

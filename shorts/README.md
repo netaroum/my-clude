@@ -39,6 +39,19 @@ npx remotion render src/index.ts DopaOpening out/new.mp4 --props='{"script":{"ho
 npx remotion render src/index.ts DopaOpening out/manga_pr.mp4 --props=scripts/props/manga-pr.json
 ```
 
+## ナレーション
+
+台本JSONの `narration` に、開始位置（`anchor`）とセリフを書きます。`anchor` は `hook` `crisis` `badge1`〜`badge3` `hero` `intro` `step1`〜`step3` `options` `cta` のどれかで、その見出しが出るフレームから声が始まります。
+
+```bash
+pip install pyopenjtalk numpy scipy   # 初回だけ（Open JTalk の音声合成）
+npm run narration -- scripts/props/manga-pr.json
+```
+
+- 各行は次の行が始まるまでに言い切れるよう、長いときは話す速度を自動で上げます（上限1.7倍）。それでも収まらない行は `NG` と表示されるので、文言を短くしてください。
+- 音声は `public/narration/<テーマ名>/` に保存され、`narrationDir` でその場所を指定します。自分で録音した声に差し替えるときは、同じファイル名（`00.wav`, `01.wav` …）で上書きします。
+- ナレーションがあるときは、効果音を自動で0.45倍に下げます。
+
 ## カード壁に自分の動画のサムネを使う
 
 ```bash

@@ -92,5 +92,48 @@
       "作り方の全部は",
       "[本編]で解説！"
     ]
-  }
+  },
+  "narrationDir": "narration/manga-pr",
+  "narration": [
+    {
+      "anchor": "hook",
+      "text": "PRを、マンガで伝えよう！"
+    },
+    {
+      "anchor": "crisis",
+      "text": "でも、絵が描けない…"
+    },
+    {
+      "anchor": "badge1",
+      "text": "入力、構成、4コマ完成！"
+    },
+    {
+      "anchor": "hero",
+      "text": "クロードコードで作る、PRマンガ編、はじめます！"
+    },
+    {
+      "anchor": "intro",
+      "text": "使い方は、たったの3ステップ！"
+    },
+    {
+      "anchor": "step1",
+      "text": "ステップ1。お店と商品を、入力するだけ。"
+    },
+    {
+      "anchor": "step2",
+      "text": "ステップ2。AIが、セリフとコマ割りを作ります。"
+    },
+    {
+      "anchor": "step3",
+      "text": "ステップ3。絵まで自動で完成！"
+    },
+    {
+      "anchor": "options",
+      "text": "コマ数も、トーンも選べます！"
+    },
+    {
+      "anchor": "cta",
+      "text": "作り方の全部は、本編で解説します！"
+    }
+  ]
 }

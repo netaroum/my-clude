@@ -31,6 +31,8 @@ export type DopaOpeningProps = {
   cardLabels: string[];
   /** 効果音を入れるか（public/sfx/pop.wav, whoosh.wav が必要） */
   withSfx: boolean;
+  /** 効果音の音量倍率（ナレーションがあるときは下げて声を聞きやすくする） */
+  sfxGain: number;
   /** 検証用：安全エリアと危険帯を重ねて表示 */
   showSafeArea: boolean;
 };
@@ -47,6 +49,7 @@ export const defaultProps: DopaOpeningProps = {
   cardImages: [],
   cardLabels: [],
   withSfx: true,
+  sfxGain: 1,
   showSafeArea: false,
 };
 
@@ -117,6 +120,7 @@ export const DopaOpening: React.FC<DopaOpeningProps> = ({
   cardImages,
   cardLabels,
   withSfx,
+  sfxGain,
   showSafeArea,
 }) => {
   const frame = useCurrentFrame();
@@ -225,7 +229,7 @@ export const DopaOpening: React.FC<DopaOpeningProps> = ({
       {withSfx &&
         SFX_CUES.map((cue, i) => (
           <Sequence key={i} from={cue.at} durationInFrames={sec(1.2)}>
-            <Audio src={staticFile(`sfx/${cue.file}`)} volume={cue.volume} />
+            <Audio src={staticFile(`sfx/${cue.file}`)} volume={cue.volume * sfxGain} />
           </Sequence>
         ))}
 
