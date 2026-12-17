@@ -27,6 +27,8 @@ export type DopaOpeningProps = {
   script: OpeningScript;
   /** public/ 以下のカード壁用画像。空なら仮カード */
   cardImages: string[];
+  /** 画像が無いときの仮カードに書く文字（テーマのキーワード） */
+  cardLabels: string[];
   /** 効果音を入れるか（public/sfx/pop.wav, whoosh.wav が必要） */
   withSfx: boolean;
   /** 検証用：安全エリアと危険帯を重ねて表示 */
@@ -43,6 +45,7 @@ export const defaultProps: DopaOpeningProps = {
     heroSub: "スタートです！",
   },
   cardImages: [],
+  cardLabels: [],
   withSfx: true,
   showSafeArea: false,
 };
@@ -112,6 +115,7 @@ const inBeat = (frame: number, beat: { from: number; to: number }) =>
 export const DopaOpening: React.FC<DopaOpeningProps> = ({
   script,
   cardImages,
+  cardLabels,
   withSfx,
   showSafeArea,
 }) => {
@@ -126,7 +130,7 @@ export const DopaOpening: React.FC<DopaOpeningProps> = ({
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#160b2e" }}>
       {/* ===== 背景レイヤー（全面1080×1920） ===== */}
       <Background />
-      <CardWall images={cardImages} />
+      <CardWall images={cardImages} labels={cardLabels} />
       <AbsoluteFill
         style={{
           background:

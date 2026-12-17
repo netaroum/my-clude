@@ -27,9 +27,15 @@ const PLACEHOLDERS = [
 type Props = {
   /** public/ 以下の画像パス（例: "cards/card_01.jpg"）。空なら仮カード */
   images?: string[];
+  /** 仮カードに書く文字（テーマに合わせて差し替え）。空なら既定の文字 */
+  labels?: string[];
 };
 
-const Card: React.FC<{ index: number; images: string[] }> = ({ index, images }) => {
+const Card: React.FC<{ index: number; images: string[]; labels: string[] }> = ({
+  index,
+  images,
+  labels,
+}) => {
   const style: React.CSSProperties = {
     width: 265,
     height: 470,
@@ -50,6 +56,7 @@ const Card: React.FC<{ index: number; images: string[] }> = ({ index, images }) 
     );
   }
   const p = PLACEHOLDERS[index % PLACEHOLDERS.length];
+  const label = labels.length > 0 ? labels[index % labels.length] : p.label;
   return (
     <div
       style={{
@@ -65,12 +72,12 @@ const Card: React.FC<{ index: number; images: string[] }> = ({ index, images }) 
         paintOrder: "stroke fill",
       }}
     >
-      {p.label}
+      {label}
     </div>
   );
 };
 
-export const CardWall: React.FC<Props> = ({ images = [] }) => {
+export const CardWall: React.FC<Props> = ({ images = [], labels = [] }) => {
   const frame = useCurrentFrame();
   return (
     <div
@@ -102,7 +109,7 @@ export const CardWall: React.FC<Props> = ({ images = [] }) => {
             }}
           >
             {Array.from({ length: 6 }, (_, row) => (
-              <Card key={row} index={col * 6 + row + col} images={images} />
+              <Card key={row} index={col * 6 + row + col} images={images} labels={labels} />
             ))}
           </div>
         ))}

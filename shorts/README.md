@@ -25,6 +25,12 @@ Chromeを自分で用意している環境では `REMOTION_BROWSER=/path/to/chro
 npx remotion render src/index.ts DopaOpening out/new.mp4 --props='{"script":{"hook":["副業の動画を、","[5分]で量産！"],"crisis":["でも…","[8割]が","3日で挫折！"],"badges":["① 台本！","② テンプレ！","③ 自動書き出し！"],"heroBadge":"Claude Codeで量産","heroTitle":"副業ショート編","heroSub":"はじめます！"}}'
 ```
 
+台本は JSON ファイルにしておくと便利です（例：`scripts/props/manga-pr.json`）。`cardLabels` で仮カードの文字もテーマに合わせられます。
+
+```bash
+npx remotion render src/index.ts DopaOpening out/manga_pr.mp4 --props=scripts/props/manga-pr.json
+```
+
 ## カード壁に自分の動画のサムネを使う
 
 ```bash
