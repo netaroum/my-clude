@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import mangaPr from "../scripts/props/manga-pr.json";
 import { SAFE } from "./layout";
 import { NARRATION_ANCHORS, type NarrationLine } from "./narration";
+import { bgmVolume, type NarrationInfo } from "./bgm";
 import { TOTAL_FRAMES as OPENING_FRAMES, sec } from "./timeline";
 import { BODY_BOUNCES, BODY_FRAMES, BODY_SCENES, BODY_SFX, EV, sceneStart, type BodySceneId } from "./body";
 import { DopaOpening, KineticLine, SafeStage, defaultProps as openingDefaults, type DopaOpeningProps } from "./DopaOpening";
@@ -30,6 +31,10 @@ export type DopaShortProps = DopaOpeningProps & {
   narration: NarrationLine[];
   /** 空ならナレーションなし */
   narrationDir: string;
+  /** public/ 以下のBGMファイル（npm run bgm で生成）。空ならBGMなし */
+  bgm: string;
+  /** 書き出し時に manifest.json から自動で入る（手で書かない） */
+  narrationInfo: NarrationInfo | null;
 };
 
 /** ナレーションがあるときの効果音の音量倍率 */
@@ -40,6 +45,8 @@ export const SHORT_FRAMES = OPENING_FRAMES + BODY_FRAMES;
 /** 既定の台本は scripts/props/manga-pr.json（別テーマは同じ形のJSONを --props で渡す） */
 export const shortDefaults: DopaShortProps = {
   ...openingDefaults,
+  bgm: "bgm/dopa-pop.wav",
+  narrationInfo: null,
   ...(mangaPr as Pick<DopaShortProps, "script" | "body" | "cardLabels" | "narration" | "narrationDir">),
 };
 
@@ -185,6 +192,13 @@ export const DopaShort: React.FC<DopaShortProps> = (props) => {
             <Audio src={staticFile(`${props.narrationDir}/${String(i).padStart(2, "0")}.wav`)} />
           </Sequence>
         ))}
+      {/* BGM：ナレーション中は自動で下げる */}
+      {props.bgm !== "" && (
+        <Audio
+          src={staticFile(props.bgm)}
+          volume={(f) => bgmVolume(f, voice ? props.narration : [], voice ? props.narrationInfo : null)}
+        />
+      )}
       {props.showSafeArea && <SafeAreaOverlay />}
     </AbsoluteFill>
   );

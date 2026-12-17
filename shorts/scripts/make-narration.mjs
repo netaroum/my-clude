@@ -3,11 +3,11 @@
 //
 // 使い方: npm run narration -- scripts/props/manga-pr.json
 // 準備:   pip install pyopenjtalk numpy scipy（別のPythonを使うなら PYTHON=/path/to/python）
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { build } from "esbuild";
+import { loadAnchors } from "./lib/anchors.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
@@ -19,18 +19,7 @@ const MAX_SPEED = 1.7; // これ以上速いと聞き取りにくい
 const GAP = 4; // 次の行との間に空けるフレーム
 
 // 映像と同じ定数からアンカー位置を取り出す
-const bundled = await build({
-  entryPoints: [join(root, "src/narration.ts")],
-  bundle: true,
-  write: false,
-  format: "esm",
-  platform: "node",
-  logLevel: "silent",
-});
-const mod = await import(
-  "data:text/javascript;base64," + Buffer.from(bundled.outputFiles[0].text).toString("base64")
-);
-const { NARRATION_ANCHORS: anchors, NARRATION_END: end } = mod;
+const { anchors, end } = await loadAnchors();
 
 const props = JSON.parse(readFileSync(propsPath, "utf8"));
 const lines = props.narration ?? [];
@@ -67,7 +56,20 @@ for (let i = 0; i < lines.length; i++) {
     `${fits ? "OK " : "NG "} ${lines[i].anchor.padEnd(8)} ${dur.toFixed(2)}s / 枠 ${windowSec.toFixed(2)}s  速度x${speed}  ${lines[i].text}`,
   );
 }
-writeFileSync(join(outDir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+// ナレーション全体のラウドネス（BGMとの音量差を決めるのに使う）
+const files = manifest.map((_, i) => join(outDir, `${String(i).padStart(2, "0")}.wav`));
+const concatArgs = files.flatMap((f) => ["-i", f]);
+const filter = files.map((_, i) => `[${i}:a]`).join("") + `concat=n=${files.length}:v=0:a=1,ebur128`;
+// ffmpeg は測定結果を標準エラーに出すので spawnSync で受け取る
+const report = spawnSync("ffmpeg", ["-hide_banner", "-nostats", ...concatArgs, "-filter_complex", filter, "-f", "null", "-"], {
+  encoding: "utf8",
+}).stderr;
+const loudness = Number(/Summary:[\s\S]*?I:\s+(-?[\d.]+) LUFS/.exec(report)?.[1]);
+writeFileSync(
+  join(outDir, "manifest.json"),
+  JSON.stringify({ loudness, lines: manifest }, null, 2) + "\n",
+);
+console.log(`ナレーションのラウドネス: ${loudness} LUFS`);
 if (problems) {
   console.error(`\n${problems}行が枠に収まりません。文言を短くするか、src/body.ts のシーンを長くしてください。`);
   process.exit(1);

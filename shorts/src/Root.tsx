@@ -3,7 +3,8 @@ import { Composition } from "remotion";
 import { CANVAS } from "./layout";
 import { TOTAL_FRAMES } from "./timeline";
 import { DopaOpening, defaultProps } from "./DopaOpening";
-import { DopaShort, SHORT_FRAMES, shortDefaults } from "./DopaShort";
+import { DopaShort, SHORT_FRAMES, shortDefaults, type DopaShortProps } from "./DopaShort";
+import { withNarrationInfo } from "./bgm";
 
 export const Root: React.FC = () => (
   <>
@@ -26,6 +27,7 @@ export const Root: React.FC = () => (
       width={CANVAS.width}
       height={CANVAS.height}
       defaultProps={shortDefaults}
+      calculateMetadata={withNarrationInfo<DopaShortProps>()}
     />
   </>
 );
