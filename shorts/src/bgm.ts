@@ -8,8 +8,8 @@ import { NARRATION_ANCHORS, type NarrationLine } from "./narration";
  * - ナレーション中は「ナレーションより DUCK_DB 小さく」、セリフの合間は「GAP_DB 小さく」まで戻す
  */
 export const BGM_LUFS = -14;
-export const DUCK_DB = 26; // 仕様：ナレーションとBGMの差 約25〜28dB
-export const GAP_DB = 12; // セリフの合間はBGMを持ち上げてテンポ感を出す
+export const DUCK_DB = 18; // 仕様は25〜28dBだが、スマホでBGMが聞こえなくなるため18dBに緩めている
+export const GAP_DB = 8; // セリフの合間はBGMを持ち上げてテンポ感を出す
 export const NO_VOICE_DB = -10; // ナレーションなしのときのBGM（-14 LUFS 基準からの増減）
 const RAMP = 5; // 下げる・戻すのにかけるフレーム数
 
