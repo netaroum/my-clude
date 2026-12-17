@@ -1,0 +1,24 @@
+{
+  "name": "dopa-shorts",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts DopaOpening out/opening.mp4",
+    "render:4k": "remotion render src/index.ts DopaOpening out/opening_4k.mp4 --scale=2",
+    "sfx": "bash scripts/make-sfx.sh",
+    "check": "node scripts/check-frames.mjs",
+    "master": "bash scripts/master.sh out/opening.mp4 out/opening_master.mp4"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-jp": "^5.3.2",
+    "@remotion/cli": "^4.0.550",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.33",
+    "typescript": "^7.0.2"
+  }
+}
