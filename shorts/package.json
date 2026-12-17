@@ -8,7 +8,11 @@
     "render:4k": "remotion render src/index.ts DopaOpening out/opening_4k.mp4 --scale=2",
     "sfx": "bash scripts/make-sfx.sh",
     "check": "node scripts/check-frames.mjs",
-    "master": "bash scripts/master.sh out/opening.mp4 out/opening_master.mp4"
+    "master": "bash scripts/master.sh out/opening.mp4 out/opening_master.mp4",
+    "render:short": "remotion render src/index.ts DopaShort out/short.mp4",
+    "render:short:4k": "remotion render src/index.ts DopaShort out/short_4k.mp4 --scale=2",
+    "check:short": "node scripts/check-frames.mjs --comp=DopaShort",
+    "master:short": "bash scripts/master.sh out/short.mp4 out/short_master.mp4"
   },
   "dependencies": {
     "@fontsource/noto-sans-jp": "^5.3.2",

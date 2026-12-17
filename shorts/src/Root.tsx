@@ -3,15 +3,29 @@ import { Composition } from "remotion";
 import { CANVAS } from "./layout";
 import { TOTAL_FRAMES } from "./timeline";
 import { DopaOpening, defaultProps } from "./DopaOpening";
+import { DopaShort, SHORT_FRAMES, shortDefaults } from "./DopaShort";
 
 export const Root: React.FC = () => (
-  <Composition
-    id="DopaOpening"
-    component={DopaOpening}
-    durationInFrames={TOTAL_FRAMES}
-    fps={CANVAS.fps}
-    width={CANVAS.width}
-    height={CANVAS.height}
-    defaultProps={defaultProps}
-  />
+  <>
+    {/* 冒頭10.8秒だけ */}
+    <Composition
+      id="DopaOpening"
+      component={DopaOpening}
+      durationInFrames={TOTAL_FRAMES}
+      fps={CANVAS.fps}
+      width={CANVAS.width}
+      height={CANVAS.height}
+      defaultProps={defaultProps}
+    />
+    {/* 冒頭＋本編の1本 */}
+    <Composition
+      id="DopaShort"
+      component={DopaShort}
+      durationInFrames={SHORT_FRAMES}
+      fps={CANVAS.fps}
+      width={CANVAS.width}
+      height={CANVAS.height}
+      defaultProps={shortDefaults}
+    />
+  </>
 );

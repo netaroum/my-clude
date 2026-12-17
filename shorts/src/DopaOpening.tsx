@@ -60,7 +60,7 @@ const parse = (line: string) =>
     .map((s) => (s.startsWith("[") ? { text: s.slice(1, -1), accent: true } : { text: s, accent: false }));
 
 /** 強調語の拡大分も含めて、1行が安全エリア幅に収まるサイズで描画する */
-const KineticLine: React.FC<{
+export const KineticLine: React.FC<{
   line: string;
   base: number;
   color?: string;
@@ -85,7 +85,7 @@ const KineticLine: React.FC<{
 };
 
 /** 主役を置く箱（中央安全エリア） */
-const SafeStage: React.FC<{ box?: Box; children: React.ReactNode; gap?: number }> = ({
+export const SafeStage: React.FC<{ box?: Box; children: React.ReactNode; gap?: number }> = ({
   box = SAFE,
   children,
   gap = 8,

@@ -4,11 +4,13 @@ import { BACKGROUNDS } from "../timeline";
 import { progress } from "../easing";
 
 /** ギミック③：背景グラデーションの大胆転換（4フレームの瞬時クロスフェード） */
-export const Background: React.FC = () => {
+type Bg = { from: number; top: string; bottom: string };
+
+export const Background: React.FC<{ list?: readonly Bg[] }> = ({ list = BACKGROUNDS }) => {
   const frame = useCurrentFrame();
   return (
     <>
-      {BACKGROUNDS.map((bg, i) => {
+      {list.map((bg, i) => {
         if (frame < bg.from) return null;
         const opacity = i === 0 ? 1 : progress(frame, bg.from, 4);
         return (

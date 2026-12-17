@@ -1,6 +1,9 @@
-# dopa-shorts — 縦型ショート動画の冒頭10秒テンプレート（Remotion）
+# dopa-shorts — 縦型ショート動画テンプレート（Remotion）
 
-3D斜めカード壁＋キネティック文字＋ショックウェーブ＋3連ポップバッジ＋スターバースト＆紙吹雪＋左下ミニロボの、10.8秒（4ビート）の冒頭テンプレートです。
+| コンポジション | 長さ | 内容 |
+| :--- | :--- | :--- |
+| `DopaOpening` | 10.8秒 | 冒頭だけ。3D斜めカード壁＋キネティック文字＋ショックウェーブ＋3連ポップバッジ＋スターバースト＆紙吹雪＋左下ミニロボ |
+| `DopaShort` | 29.3秒 | 冒頭＋本編（導入 → STEP1〜3 → オプション → 本編への誘導）。本編はマンガの集中線＋網点の背景で、2.5〜3.6秒ごとに背景色を切り替え |
 
 ## 使い方
 
@@ -13,6 +16,11 @@ npm run check      # 主要フレームのPNGを out/check/ に出力（安全�
 npm run render     # out/opening.mp4（1080×1920）
 npm run render:4k  # out/opening_4k.mp4（2160×3840）
 npm run master     # 音量を -14 LUFS / -1.5 dBTP に整えた out/opening_master.mp4
+
+# 冒頭＋本編の1本
+npm run check:short    # 10か所の静止画を out/check/DopaShort/ に出力
+npm run render:short   # out/short.mp4（既定の台本は scripts/props/manga-pr.json）
+npm run master:short   # out/short_master.mp4
 ```
 
 Chromeを自分で用意している環境では `REMOTION_BROWSER=/path/to/chrome` を付けて実行できます。
@@ -45,8 +53,11 @@ ffmpeg -i my_short.mp4 -vf "fps=0.5,scale=540:960:force_original_aspect_ratio=in
 | ファイル | 役割 |
 | :--- | :--- |
 | `src/layout.ts` | 安全エリア・UI危険帯の座標（UIが変わったらここだけ直す） |
-| `src/timeline.ts` | 4ビートの秒数・バッジと効果音のタイミング・背景色 |
-| `src/DopaOpening.tsx` | 本体の構成と台本 |
-| `src/components/` | カード壁・背景・エフェクト・文字・ミニロボ・検証用オーバーレイ |
+| `src/timeline.ts` | 冒頭4ビートの秒数・バッジと効果音のタイミング・背景色 |
+| `src/body.ts` | 本編のシーン順・長さ・背景色・効果音のタイミング |
+| `src/DopaOpening.tsx` | 冒頭の構成 |
+| `src/DopaShort.tsx` | 冒頭＋本編の構成と本編の台本の型 |
+| `src/components/` | カード壁・背景・エフェクト・文字・ミニロボ・マンガ図解・検証用オーバーレイ |
+| `scripts/props/*.json` | テーマごとの台本（冒頭＋本編） |
 | `scripts/` | 効果音の生成・音量の調整・静止画チェック |
 | `CLAUDE.md` | Claude Code が毎回守る制作ルール |
